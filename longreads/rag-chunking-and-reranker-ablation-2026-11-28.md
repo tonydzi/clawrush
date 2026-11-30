@@ -1,5 +1,3 @@
-(Full Publication & CTO Outreach Draft)
-
 # Why We Turned Off Our Cross-Encoder Reranker, Found 38.5% Silent Chunk Truncation, and Tested Mem0, Zep/Graphiti, and SQLite on Their Own Benchmarks
 
 **By Anton Dzyatkovskiy · Palo Alto AI Research Lab**
