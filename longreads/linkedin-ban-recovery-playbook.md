@@ -1,11 +1,11 @@
 # LinkedIn banned me "permanently". Here is how I am fighting to get it back, step by step
 
-**TL;DR:** In August 2023 LinkedIn restricted my profile: ~30,000 connections, four years of paid Sales Navigator. Three appeals, three rejections, one of them within minutes, so a bot wrote it. Three years later I came back and changed the approach: instead of pressing "appeal" again, we took the case to humans and regulators. The account is **not restored yet**, honestly. Two Irish regulators have acknowledged my complaints with reference numbers, Portugal has not confirmed intake, and no step below has restored an account yet, mine included. This is not a magic cure, it is an honest log of what I am trying and why. Sharing all of it so you do not lose three years like I did.
+**TL;DR:** In August 2023 LinkedIn restricted my profile: ~30,000 connections, four years of paid Sales Navigator. Three appeals, three rejections, one of them within minutes. Three years later I came back and changed the approach: instead of pressing "appeal" again, we took the case to humans and regulators. The account is **not restored yet**, honestly. Two Irish regulators have acknowledged my complaints with reference numbers, Portugal has not confirmed intake, and no step below has restored an account yet, mine included. This is not a magic cure, it is an honest log of what I am trying and why. Sharing all of it so you do not lose three years like I did.
 
 ## What happened
 
 - Aug 2023: profile restricted, support cited "inaccurate profile information".
-- Three appeals (Aug, Sep, Oct 2023): rejected. One came back in minutes.
+- Three appeals (Aug, Sep, Oct 2023): rejected. One came back within minutes of filing.
 - Digging through my mail I found something odd. A LinkedIn email from 10 Aug 2023 stored my name in Unicode "Mathematical Bold" characters (the U+1D400 block: they look like letters, but to software they are different symbols). Support templates addressed me as "Tony ???". In Nov 2026 a LinkedIn auto-reply cut my quoted text exactly before the first such character.
 
 **What this proves:** in 2023 the name in their emails was not the same character string as my passport. **What it does NOT prove:** that this caused the ban. That is our working hypothesis; without LinkedIn's internal logs it cannot be confirmed, and every letter we send says so.
@@ -15,7 +15,7 @@
 ## What NOT to do
 
 1. **Do not create a new account.** In our experience and in others' reports, a second profile gets caught as "ban evasion" fast and makes the case harder.
-2. **Do not hit the appeal button again and again.** After a few rejections the same bot answers with the same template.
+2. **Do not hit the appeal button again and again.** After a few rejections you get the same template reply.
 3. **Do not admit violations nobody accused you of.**
 4. **Never ask to delete or close the account**, even under GDPR. Write explicitly: "restoration only, NOT deletion".
 5. **No emoji or fancy fonts in forms.** LinkedIn's auto-reply cut our letter exactly at the first such character. Plain Latin only.
@@ -25,7 +25,7 @@
 1. **Save your network first.** No account needed: search your drives and mail for old `Basic_LinkedInDataExport_*.zip` and `Connections.csv`. We merged two old exports (44,142 rows) and after de-duplication got about 32k unique contacts. Only 2% have emails, but names, companies and roles survived.
 2. **Read your mail like an investigator.** Collect every LinkedIn email: ticket numbers, exact wording, dates, how your name is spelled. Separate facts from guesses.
 3. **Ask for a human, not for an unban.** Not "unban me, I did nothing wrong", but "please have a human check my stored name record against my passport".
-4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, human review; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
+4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, and human review where the decision was solely automated, which depends on your case; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
 5. **US residents: go to legal, not support.** Pre-litigation notice to LinkedIn's legal address, a CCPA data-correction request, free mediation via the Santa Clara County DA, then BBB after your deadline. Pick your main jurisdiction by where you live, and avoid filing EU and US web forms on the same day.
 6. **Paid lever last.** Public sources report German court rulings ordering LinkedIn to restore accounts; we have not verified them ourselves, so we asked the lawyers who handled them. We asked four firms for fixed quotes (one declined) and pay only if the free routes fail by our deadline.
 
