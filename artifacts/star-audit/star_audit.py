@@ -96,8 +96,11 @@ def get(path, accept="application/vnd.github+json"):
             return json.load(r)
     except urllib.error.HTTPError as e:
         if e.code == 401:
-            raise RateLimited("GitHub ответил 401; проверьте GITHUB_TOKEN "
-                              "(fine-grained токен, только чтение публичных репо)")
+            if os.environ.get("GITHUB_TOKEN"):
+                raise RateLimited("GitHub ответил 401; проверьте GITHUB_TOKEN "
+                                  "(fine-grained токен, только чтение публичных репо)")
+            raise RateLimited("GitHub ответил 401; список stargazers требует GITHUB_TOKEN "
+                              "(создайте fine-grained токен с правом чтения публичных репо)")
         if e.code in (403, 429):
             raise RateLimited("GitHub отказал ({}): лимит запросов; задайте GITHUB_TOKEN".format(e.code))
         raise
