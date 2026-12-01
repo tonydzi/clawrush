@@ -22,26 +22,26 @@
 
 ## What to do: 6 steps
 
-1. **Save your network first.** No account needed: search your drives and mail for old `Basic_LinkedInDataExport_*.zip` and `Connections.csv`. We rebuilt 32,017 contact rows from several old exports (with duplicates; LinkedIn itself caps at 30,000).
+1. **Save your network first.** No account needed: search your drives and mail for old `Basic_LinkedInDataExport_*.zip` and `Connections.csv`. We merged two old exports (44,142 rows) and after de-duplication got about 32k unique contacts. Only 2% have emails, but names, companies and roles survived.
 2. **Read your mail like an investigator.** Collect every LinkedIn email: ticket numbers, exact wording, dates, how your name is spelled. Separate facts from guesses.
 3. **Ask for a human, not for an unban.** Not "unban me, I did nothing wrong", but "please have a human check my stored name record against my passport".
-4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, human review; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
+4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, human review; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
 5. **US residents: go to legal, not support.** Pre-litigation notice to LinkedIn's legal address, a CCPA data-correction request, free mediation via the Santa Clara County DA, then BBB after your deadline. Pick your main jurisdiction by where you live, and avoid filing EU and US web forms on the same day.
 6. **Paid lever last.** Public sources report German court rulings ordering LinkedIn to restore accounts; we have not verified them ourselves, so we asked the lawyers who handled them. We asked four firms for fixed quotes (one declined) and pay only if the free routes fail by our deadline.
 
-## Where we are (snapshot of 2026-11-27; account still locked on 2026-12-01)
+## Where we are (snapshot of 2026-11-29; account still locked on 2026-12-01)
 
 | Door | Status |
 |---|---|
 | Irish DPC (GDPR complaint) | complaint acknowledged, reference assigned |
 | DSA via Portugal and Ireland | Ireland replied with a reference, waiting for Portugal's intake |
-| LinkedIn Legal, CEO in copy | sent, no reply, deadline Dec 11 |
+| LinkedIn Legal, CEO in copy | on Nov 29 a human manager in Executive Escalations opened a new case and sent a template refusal. A refusal, but a fresh one: it opens the DSA dispute-settlement door, which old 2023 decisions no longer qualify for |
 | Microsoft compliance | auto-reply only |
 | Santa Clara County DA | sent |
 | 4 law firms | one declined, three pending |
 | Dead doors | `privacy@` and `dpo@` say "unmonitored", `lsssupport@` retired for new requests |
 
-12 letters in two days, $0 spent, 2 complaint references in Ireland. That is effort, not results. Account still locked. I will update this post when there is an outcome, either way.
+12 letters in two days, a fresh case from a human three days later, $0 spent, 2 complaint references in Ireland. That is effort, not results. Account still locked. I will update this post when there is an outcome, either way.
 
 ## Take it
 
