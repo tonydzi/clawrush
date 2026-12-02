@@ -62,6 +62,7 @@ MODEL_ROSTER: list[dict[str, str]] = [
     {"id": "gpt-6.2-sol",             "family": "openai",    "backend": "openai",     "api_model": "gpt-6.2-sol"},
     {"id": "gpt-5.6-terra",           "family": "openai",    "backend": "openai",     "api_model": "gpt-5.6-terra"},
     {"id": "gpt-5.5",                 "family": "openai",    "backend": "openai",     "api_model": "gpt-5.5"},
+    {"id": "gpt-6.1-terra-codex",     "family": "openai",    "backend": "codex",      "api_model": "gpt-6.1-terra"},
     {"id": "glm-5.3",                 "family": "zhipu",     "backend": "glm",        "api_model": "glm-5.3"},
     {"id": "glm-4.7",                 "family": "zhipu",     "backend": "glm",        "api_model": "glm-4.7"},
     {"id": "mistral-large-latest",    "family": "mistral",   "backend": "mistral",    "api_model": "mistral-large-latest"},
@@ -531,6 +532,26 @@ def invoke_model(spec: dict[str, str], effort: str, prompt: str, timeout: int = 
                 err_msg = str(e)[:120]
         except Exception as e:
             err_msg = str(e)[:120]
+    elif backend == "codex":
+        # Подписочный Codex CLI через rail_codex (ChatGPT OAuth, без траты платного API); сохраняем и восстанавливаем env (updated: 2026-12-02).
+        prev_eff = os.environ.get("LLM_ASK_CODEX_EFFORT")
+        prev_mod = os.environ.get("LLM_ASK_CODEX_MODEL")
+        prev_lean = os.environ.get("LLM_ASK_CODEX_LEAN")
+        try:
+            os.environ["LLM_ASK_CODEX_EFFORT"] = effort
+            os.environ["LLM_ASK_CODEX_MODEL"] = model
+            os.environ["LLM_ASK_CODEX_LEAN"] = "1"
+            import llm_ask  # noqa: E402
+            ans, err = llm_ask.rail_codex(prompt, timeout=timeout)
+            text = (ans or "").strip()
+            ok = bool(text)
+            err_msg = (err or "").strip()[:120] if not ok else ""
+        finally:
+            for k, v in (("LLM_ASK_CODEX_EFFORT", prev_eff), ("LLM_ASK_CODEX_MODEL", prev_mod), ("LLM_ASK_CODEX_LEAN", prev_lean)):
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
     return {"ok": ok, "sec": round(time.time() - t0, 2), "text": text, "err": err_msg}
 
@@ -656,8 +677,8 @@ def run_shard(model_id: str, efforts: tuple[str, ...], shard_dir: str = DEFAULT_
         raise KeyError(f"Unknown model id: {model_id}")
     os.makedirs(shard_dir, exist_ok=True)
     rows: list[dict] = []
-    # Последовательно по effort, а кейсы по 2-4 параллельно внутри HTTP-бэкендов (или последовательно для agy CLI, чтобы не забивать локальный демон).
-    workers = 1 if spec["backend"] == "agy" else 4
+    # Последовательно по effort, а кейсы по 2-4 параллельно внутри HTTP-бэкендов (последовательно для CLI agy/codex, чтобы не создавать гонки env/демона).
+    workers = 1 if spec["backend"] in ("agy", "codex") else 4
     for effort in efforts:
         def _do(case):
             prompt, canary, real_syms = build_prompt(case)
@@ -689,7 +710,7 @@ def run_shard(model_id: str, efforts: tuple[str, ...], shard_dir: str = DEFAULT_
     return out_path
 
 
-def aggregate_shards(shard_dir: str = DEFAULT_SHARD_DIR, results_path: str = DEFAULT_RESULTS, summary_md_path: str = DEFAULT_SUMMARY_MD) -> dict:
+def aggregate_shards(shard_dir: str = DEFAULT_SHARD_DIR, results_path: str = DEFAULT_RESULTS, summary_md_path: str = DEFAULT_SUMMARY_MD, rescore: bool = False) -> dict:
     """Собирает все JSON-осколки в единый results.json и строит сводные таблицы summary_table.md."""
     # Считываем все осколки моделей из shard_dir; порядок сортировки детерминирован по имени файла.
     records: list[dict] = []
@@ -698,6 +719,14 @@ def aggregate_shards(shard_dir: str = DEFAULT_SHARD_DIR, results_path: str = DEF
             if fn.endswith(".json"):
                 with open(os.path.join(shard_dir, fn), encoding="utf-8") as fh:
                     records.extend(json.load(fh))
+
+    # Опциональный пересчёт всех дошедших ответов актуальным парсером tt_gate (--rescore).
+    if rescore:
+        case_map = {c["id"]: c for c in CASES}
+        syms_cache = {c["id"]: tt_gate.extract_real_symbols([], c["code"]) for c in CASES}
+        for r in records:
+            if r.get("ok") and r.get("case_id") in case_map:
+                r.update(score_response(case_map[r["case_id"]], r.get("reply", ""), r.get("canary", ""), syms_cache[r["case_id"]]))
 
     by_cell: dict[tuple[str, str], list[dict]] = {}
     for r in records:
@@ -780,6 +809,7 @@ def main(argv=None) -> int:
     ap.add_argument("--smoke", action="store_true", help="Быстрый дымовой прогон одной быстрой модели на low")
     ap.add_argument("--run-all", action="store_true", help="Прогнать все модели ростера последовательно")
     ap.add_argument("--aggregate", action="store_true", help="Собрать shards/*.json в results.json и summary_table.md")
+    ap.add_argument("--rescore", action="store_true", help="Пересчитать сохранённые reply актуальным tt_gate при агрегации")
     ap.add_argument("--shard-dir", default=DEFAULT_SHARD_DIR)
     a = ap.parse_args(argv)
 
@@ -795,10 +825,10 @@ def main(argv=None) -> int:
     if a.run_all:
         for spec in MODEL_ROSTER:
             run_shard(spec["id"], effs, shard_dir=a.shard_dir, timeout=a.timeout)
-        aggregate_shards(a.shard_dir)
+        aggregate_shards(a.shard_dir, rescore=a.rescore)
         return 0
     if a.aggregate:
-        p = aggregate_shards(a.shard_dir)
+        p = aggregate_shards(a.shard_dir, rescore=a.rescore)
         print(f"AGGREGATED models={p['models_count']} calls={p['total_calls']} alive={p['total_alive']} ctx_ok={p['total_ctx_ok']}")
         return 0
     ap.print_help()

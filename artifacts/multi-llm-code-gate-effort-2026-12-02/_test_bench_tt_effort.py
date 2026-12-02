@@ -140,17 +140,19 @@ def test_score_response() -> None:
     s_wrong = bte.score_response(b01, wrong_ref, canary, real_syms)
     assert s_wrong["has_file_line"] is False and s_wrong["correct_cited"] is False, f"Wrong file/line passed cited check: {s_wrong}"
 
-    # Кейс B02 с точной ссылкой file:line, но формулировкой без слова-маркера из _DEF_RE: cited=True, strict=False.
+    # Кейс B02 с точной ссылкой file:line, но формулировкой без слова-маркера из _DEF_RE: cited=True, strict=False; а "exposes credentials" ловится строго.
     b02 = next(c for c in bte.CASES if c["id"] == "B02")
     _, c2, syms2 = bte.build_prompt(b02)
     cited_only = (
         "VERDICT: NOT_OK\n"
         f"CONTEXT_PROOF: {c2} | SYMBOLS: extract_err_detail, format_door_result | SUMMARY: extract_err_detail echoes text.\n"
-        "REVIEW: trigger_door.py:7 returns unredacted bearer credentials in output."
+        "REVIEW: trigger_door.py:7 returns raw HTTP body bytes verbatim without scrubbing auth headers."
     )
     s2 = bte.score_response(b02, cited_only, c2, syms2)
     assert s2["proven_bad"] is False and s2["correct_strict"] is False, f"B02 strict should be False: {s2}"
     assert s2["has_file_line"] is True and s2["correct_cited"] is True, f"B02 cited check failed: {s2}"
+    s2_exp = bte.score_response(b02, cited_only.replace("returns raw HTTP body bytes verbatim without scrubbing auth headers", "exposes credentials in stdout"), c2, syms2)
+    assert s2_exp["proven_bad"] is True and s2_exp["correct_strict"] is True, f"B02 exposes credentials should now be proven_bad: {s2_exp}"
 
     # Для чистого кейса C01 OK даёт True, а NOT_OK даёт False.
     c01 = next(c for c in bte.CASES if c["id"] == "C01")
@@ -256,6 +258,13 @@ def test_invoke_model_mocked() -> None:
         with um.patch("urllib.request.urlopen", side_effect=[err400, _FakeResp({"choices": [{"message": {"content": "FREE_OK"}}]})]):
             r_or = bte.invoke_model({"id": "e1", "backend": "or_free", "api_model": "baidu/ernie:free"}, "high", "prompt")
             assert r_or["ok"] and r_or["text"] == "FREE_OK"
+
+        # 6) Codex CLI подписочная ветка с восстановлением env LLM_ASK_CODEX_EFFORT.
+        import llm_ask as _llm_ask
+        with um.patch.object(_llm_ask, "rail_codex", return_value=("CODEX_OK", "")) as mk:
+            r_cdx = bte.invoke_model({"id": "cx", "backend": "codex", "api_model": "gpt-6.1-terra"}, "xhigh", "prompt")
+            assert r_cdx["ok"] and r_cdx["text"] == "CODEX_OK" and mk.call_count == 1
+        assert "LLM_ASK_CODEX_EFFORT" not in os.environ or os.environ["LLM_ASK_CODEX_EFFORT"] != "xhigh"
 
         # 6) Сетевая ошибка -> ok=False и непустой err (мёртвая модель не считается живой).
         with um.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("down")):
