@@ -8,7 +8,7 @@ Download `star_audit.py` beside this README, then run:
 python3 star_audit.py psf/requests --pages 5 --sample 60 --json
 ```
 
-Optional `GITHUB_TOKEN` environment variable raises API quota. The tool does not search files for credentials and writes no local telemetry. It reads public repository/profile data and a public GH Archive mirror, falling back when the API errors or the requested pages exceed its bound.
+Without `GITHUB_TOKEN`, the star list comes only from the public GH Archive mirror (the stargazers API returns 401 anonymously). With a token (fine-grained, read-only public repos), stars come from the GitHub API and the quota is higher. The tool does not search files for credentials and writes no local telemetry. It reads public repository/profile data and a public GH Archive mirror, falling back when the API errors or the requested pages exceed its bound.
 
 The sample is systematic, not random. Archive completeness/freshness is unknown; inspect event dates separately. Profiles are current, while stars may be historical. Empty or deleted accounts do not establish bot identity. Missing accounts are nevertheless counted in the flagged-profile numerator by this heuristic; do not interpret that numerator as bot prevalence. Thresholds are unvalidated heuristics and do not prove purchases by repository owners. Color labels are only triage hints. A 404 is an observed response, not proof of a GitHub-wide policy.
 

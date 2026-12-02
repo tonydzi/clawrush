@@ -1,7 +1,10 @@
 """Тест star_audit.py на синтетике, без сети. Запуск: python3 -m unittest _test_star_audit"""
+import io
 import os
 import sys
 import unittest
+import urllib.error
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import star_audit as sa  # noqa: E402
@@ -38,6 +41,24 @@ class T(unittest.TestCase):
         self.assertTrue(sa.verdict(50, 30, []).startswith("красный"))
         self.assertTrue(sa.verdict(50, 10, []).startswith("жёлтый"))
         self.assertTrue(sa.verdict(50, 2, []).startswith("зелёный"))
+
+    def test_get_401_messages(self):
+        err = urllib.error.HTTPError(
+            "https://api.github.com/repos/x", 401, "Unauthorized", None, io.BytesIO(b""),
+        )
+        with mock.patch("urllib.request.urlopen", side_effect=err):
+            env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+            with mock.patch.dict(os.environ, env, clear=True):
+                with self.assertRaises(sa.RateLimited) as cm:
+                    sa.get("/repos/x")
+                msg = str(cm.exception)
+                self.assertIn("требует GITHUB_TOKEN", msg)
+                self.assertNotIn("проверьте GITHUB_TOKEN", msg)
+
+            with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "bad-token"}):
+                with self.assertRaises(sa.RateLimited) as cm:
+                    sa.get("/repos/x")
+                self.assertIn("проверьте GITHUB_TOKEN", str(cm.exception))
 
 
 if __name__ == "__main__":
