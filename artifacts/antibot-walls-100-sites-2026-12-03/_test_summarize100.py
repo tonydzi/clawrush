@@ -91,3 +91,12 @@ def test_incomplete_run_single_ok_is_not_a_pass():
     assert summarize100.site_passed(["OK", "OK", "WALL"]) is True
     assert summarize100.site_passed(["OK", "WALL", "BLOCKED"]) is False
     assert summarize100.site_passed(["OK", "ERROR"]) is False
+
+
+def test_two_ok_out_of_four_is_not_a_pass():
+    """Guard against counting 2 OK of 4 loads (no majority) as a passed site."""
+    assert summarize100.site_passed(["OK", "OK", "BLOCKED", "BLOCKED"]) is False
+    assert summarize100.site_passed(["OK", "OK", "OK", "BLOCKED"]) is True
+    assert summarize100.site_passed(["OK", "OK", "WALL"]) is True
+    assert summarize100.site_passed(["OK", "OK"]) is True
+    assert summarize100.site_passed(["OK"]) is False

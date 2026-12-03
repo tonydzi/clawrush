@@ -25,7 +25,7 @@ Each row has: time (Pacific clock of the Mac), pass number, setup, site, URL, ca
 
 ```bash
 pip install pytest
-python -m pytest -q _test_summarize100.py _test_audit100.py   # 20 passed
+python -m pytest -q _test_summarize100.py _test_audit100.py   # 21 passed
 python summarize100.py          # corrected tables
 python summarize100.py --raw    # raw instrument verdicts
 python retest_summary.py        # same-minutes retest: 0/54 headless vs 42/54 window
