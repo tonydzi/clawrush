@@ -109,8 +109,21 @@ def follow_fails(cmd):
     return 0, "2026-07-02T20:11:04+05:00\n", ""
 
 
-check("--follow failure falls back to the query without --follow",
-      with_stub(follow_fails, lambda: bf.added_at("longreads/x.md")) == "2026-07-02T20:11:04+05:00")
+msg = raises_git_error(lambda: with_stub(follow_fails, lambda: bf.added_at("longreads/x.md")))
+check("--follow failure raises instead of dating the essay by its rename",
+      msg is not None and "longreads/x.md" in msg and "Invalid path" in msg, repr(msg))
+
+queries = []
+
+
+def record_queries(cmd):
+    queries.append(cmd)
+    return 0, "2026-07-02T20:11:04+05:00\n", ""
+
+
+with_stub(record_queries, lambda: bf.added_at("longreads/x.md"))
+check("the add date is always asked with --follow",
+      len(queries) == 1 and "--follow" in queries[0], repr(queries))
 
 check("git success with empty output still means not committed",
       with_stub(lambda c: (0, "", ""), lambda: bf.added_at("longreads/x.md")) is None)
