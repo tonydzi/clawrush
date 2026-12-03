@@ -109,9 +109,20 @@ def follow_fails(cmd):
     return 0, "2026-07-02T20:11:04+05:00\n", ""
 
 
-msg = raises_git_error(lambda: with_stub(follow_fails, lambda: bf.added_at("longreads/x.md")))
-check("--follow failure raises instead of dating the essay by its rename",
-      msg is not None and "longreads/x.md" in msg and "Invalid path" in msg, repr(msg))
+def added_at_capturing_stderr(handler):
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        got = with_stub(handler, lambda: bf.added_at("longreads/x.md"))
+    return got, err.getvalue()
+
+
+got, warned = added_at_capturing_stderr(follow_fails)
+check("--follow failure falls back to the plain query and returns its date",
+      got == "2026-07-02T20:11:04+05:00", repr(got))
+check("the fallback prints the warn line naming the file and git's first line",
+      warned.strip() == "warn: longreads/x.md: --follow failed (fatal: Invalid path "
+      "'C:/old/abs/path': No such file or directory); dated by its first add under "
+      "this name", repr(warned))
 
 queries = []
 
@@ -122,7 +133,7 @@ def record_queries(cmd):
 
 
 with_stub(record_queries, lambda: bf.added_at("longreads/x.md"))
-check("the add date is always asked with --follow",
+check("the add date is asked with --follow first, with no warn when it works",
       len(queries) == 1 and "--follow" in queries[0], repr(queries))
 
 check("git success with empty output still means not committed",

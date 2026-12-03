@@ -74,14 +74,22 @@ def require_work_tree():
 def added_at(relpath):
     """ISO date of the commit that first added the file; None if never committed.
 
-    Raises GitError (naming the file) if git itself fails. There is no retry without
-    --follow: that query dates a renamed essay by the rename, not by its original add,
-    and the feed is sorted and cut to the newest posts by this date.
+    Asks with --follow first, so a renamed essay keeps its original add date. If that
+    query fails (git for Windows rejects an absolute drive path in old history), it
+    asks again without --follow and warns on stderr, because the date is then the first
+    add under the current name and may be a rename date. Raises GitError (naming the
+    file) only when both queries fail.
     """
     try:
         out = git("log", "--diff-filter=A", "--follow", "--format=%aI", "--", relpath)
     except GitError as exc:
-        raise GitError("%s: %s" % (relpath, exc))
+        follow_error = str(exc)
+        try:
+            out = git("log", "--diff-filter=A", "--format=%aI", "--", relpath)
+        except GitError as exc2:
+            raise GitError("%s: %s" % (relpath, exc2))
+        print("warn: %s: --follow failed (%s); dated by its first add under this name"
+              % (relpath, follow_error), file=sys.stderr)
     lines = [ln for ln in out.splitlines() if ln.strip()]
     return lines[-1] if lines else None
 
