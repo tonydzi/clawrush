@@ -79,6 +79,39 @@ try:
 except ET.ParseError as exc:
     check("real feed parses", False, str(exc))
 
+print("shallow clone")
+import shutil
+import subprocess
+import tempfile
+tmp = tempfile.mkdtemp(prefix="bf-shallow-")
+try:
+    clone = os.path.join(tmp, "c")
+    made = subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + bf.ROOT.replace("\\", "/"), clone],
+                          capture_output=True, text=True)
+    check("could make a --depth 1 test clone", made.returncode == 0, made.stderr.strip())
+    if made.returncode == 0:
+        feed = os.path.join(clone, "feed.xml")
+        with open(feed, "a", encoding="utf-8") as fh:
+            fh.write("<!-- marker -->\n")  # a stale feed: a rebuild would overwrite it
+        with open(feed, "rb") as fh:
+            before = fh.read()
+        for flags in (["--check"], []):
+            run = subprocess.run([sys.executable, os.path.join(clone, "tools", "build_feed.py")] + flags,
+                                 capture_output=True, text=True)
+            label = "build_feed.py " + " ".join(flags)
+            check(label + " refuses a shallow clone (exit 1, says unshallow)",
+                  run.returncode == 1 and "git fetch --unshallow" in run.stderr, "%r %r" % (run.returncode, run.stderr))
+            with open(feed, "rb") as fh:
+                check(label + " leaves feed.xml untouched", fh.read() == before)
+        real_root = bf.ROOT
+        bf.ROOT = clone
+        try:
+            check("is_shallow() is True in a shallow clone", bf.is_shallow() is True)
+        finally:
+            bf.ROOT = real_root
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
 print()
 if fails:
     print("RED — %d failed: %s" % (len(fails), ", ".join(fails)))
