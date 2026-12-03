@@ -196,7 +196,7 @@ def main(argv=None):
         print("ERROR: " + str(e), file=sys.stderr)
         return 2
     if a.json:
-        print(json.dumps(r, ensure_ascii=False, indent=2))
+        print(json.dumps(r, ensure_ascii=True, indent=2))
         return 0
     print("Repository: {} | total stars {}".format(r["repo"], r["stars_total"]))
     print("Coverage: " + r["coverage"])

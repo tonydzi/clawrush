@@ -1,5 +1,6 @@
 """Tests for star_audit.py on synthetic data, no network. Запуск: python3 -m unittest _test_star_audit"""
 import io
+import json
 import os
 import sys
 import unittest
@@ -91,6 +92,16 @@ class T(unittest.TestCase):
             code, text = self._run_main_on_cp1252(["x/y"])
         self.assertEqual(code, 0)
         self.assertIn("Verdict: cannot judge", text)
+
+    def test_json_keeps_non_ascii_logins_on_cp1252(self):
+        login = "\u0442\u0435\u0441\u0442"
+        result = {"repo": "x/y", "stars_total": 1, "stars_fetched": 1, "profiles_checked": 1,
+                  "suspects": [{"login": login, "signals": ["no_repos"]}], "bursts": [],
+                  "notes": [], "level": "insufficient", "verdict": "cannot judge", "coverage": "c"}
+        with mock.patch.object(sa, "audit", return_value=result):
+            code, text = self._run_main_on_cp1252(["x/y", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(text)["suspects"][0]["login"], login)
 
     def test_get_401_messages(self):
         err = urllib.error.HTTPError(
