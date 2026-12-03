@@ -61,15 +61,21 @@ def find_bursts(starred_ats, min_count=15, factor=5.0):
     return sorted(out, key=lambda x: -x[1])
 
 
-def verdict(n_checked, n_suspect, bursts):
+def assess(n_checked, n_suspect, bursts):
+    """(level, text). level is language-independent: insufficient | red | yellow | green."""
     if n_checked < MIN_SAMPLE:
-        return "не могу судить: проверено {} профилей, нужно ≥{}".format(n_checked, MIN_SAMPLE)
+        return "insufficient", "cannot judge: {} profiles checked, need at least {}".format(
+            n_checked, MIN_SAMPLE)
     share = n_suspect / n_checked
     if share >= 0.4 or (bursts and share >= 0.2):
-        return "красный: много сигналов для ручной проверки ({:.0%} отмеченных профилей)".format(share)
+        return "red", "red: many signals worth a manual check ({:.0%} of flagged profiles)".format(share)
     if share >= 0.15 or bursts:
-        return "жёлтый: есть аномалии, смотреть руками ({:.0%} отмеченных)".format(share)
-    return "зелёный: мало сигналов по этой эвристике ({:.0%} отмеченных)".format(share)
+        return "yellow", "yellow: anomalies found, check by hand ({:.0%} flagged)".format(share)
+    return "green", "green: few signals by this heuristic ({:.0%} flagged)".format(share)
+
+
+def verdict(n_checked, n_suspect, bursts):
+    return assess(n_checked, n_suspect, bursts)[1]
 
 
 # ---------- сеть ----------
@@ -97,12 +103,12 @@ def get(path, accept="application/vnd.github+json"):
     except urllib.error.HTTPError as e:
         if e.code == 401:
             if os.environ.get("GITHUB_TOKEN"):
-                raise RateLimited("GitHub ответил 401; проверьте GITHUB_TOKEN "
-                                  "(fine-grained токен, только чтение публичных репо)")
-            raise RateLimited("GitHub ответил 401; список stargazers требует GITHUB_TOKEN "
-                              "(создайте fine-grained токен с правом чтения публичных репо)")
+                raise RateLimited("GitHub answered 401; check GITHUB_TOKEN "
+                                  "(a fine-grained token with read-only access to public repos)")
+            raise RateLimited("GitHub answered 401; the stargazers list requires GITHUB_TOKEN "
+                              "(create a fine-grained token with read access to public repos)")
         if e.code in (403, 429):
-            raise RateLimited("GitHub отказал ({}): лимит запросов; задайте GITHUB_TOKEN".format(e.code))
+            raise RateLimited("GitHub refused ({}): rate limit; set GITHUB_TOKEN".format(e.code))
         raise
 
 
@@ -112,7 +118,7 @@ GHARCHIVE = "https://play.clickhouse.com/?user=play"  # публичная ко�
 def gharchive_stars(repo, limit):
     """Последние limit звёзд (WatchEvent) из GH Archive в формате ответа stargazers."""
     if not all(c.isalnum() or c in "-_./" for c in repo):
-        raise ValueError("странное имя репо: " + repo)
+        raise ValueError("odd repo name: " + repo)
     q = ("SELECT actor_login, formatDateTime(created_at, '%Y-%m-%dT%H:%i:%SZ') FROM github_events "
          "WHERE repo_name = '{}' AND event_type = 'WatchEvent' ORDER BY created_at DESC LIMIT {} "
          "FORMAT TSV").format(repo, int(limit))
@@ -130,13 +136,13 @@ def audit(repo, pages, sample):
     first = max(1, last_page - pages + 1)
     try:
         if last_page > MAX_PAGE:  # API не отдаёт дальше 400-й страницы: свежих звёзд не видно
-            raise RateLimited("у репо {} звёзд, API показывает только первые {}".format(total, MAX_PAGE * 100))
+            raise RateLimited("repo has {} stars, the API shows only the first {}".format(total, MAX_PAGE * 100))
         for p in range(first, last_page + 1):
             stars += get("/repos/{}/stargazers?per_page=100&page={}".format(repo, p),
                          accept="application/vnd.github.star+json")
     except (RateLimited, urllib.error.HTTPError) as e:
         # API error or pagination cap: fall back to a bounded public archive; cause is not inferred.
-        notes.append("основная выборка API не получена ({}); звёзды взяты из GH Archive".format(
+        notes.append("main API sample not available ({}); stars taken from GH Archive".format(
             getattr(e, "code", e)))
         stars = gharchive_stars(repo, pages * 100)
     stars = [s for s in stars if s.get("user")]
@@ -160,44 +166,50 @@ def audit(repo, pages, sample):
         checked.append(s["user"]["login"])
         if is_suspect(sig):
             suspects.append({"login": s["user"]["login"], "signals": sig})
+    level, text = assess(len(checked), len(suspects), bursts)
     return {
         "repo": repo, "stars_total": total, "stars_fetched": len(stars),
         "profiles_checked": len(checked), "suspects": suspects,
         "bursts": bursts[:10], "notes": sorted(set(notes)),
-        "verdict": verdict(len(checked), len(suspects), bursts),
-        "coverage": "звёзд прочитано {} из {}; профилей проверено {}".format(len(stars), total, len(checked)),
+        "level": level, "verdict": text,
+        "coverage": "stars read {} of {}; profiles checked {}".format(len(stars), total, len(checked)),
     }
 
 
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Проверка звёзд GitHub-репо на накрутку")
+    ap = argparse.ArgumentParser(description="Check a GitHub repo's stars for signs of inflation")
     ap.add_argument("repo", help="owner/repo")
-    ap.add_argument("--pages", type=int, default=5, help="сколько последних страниц по 100 звёзд читать")
-    ap.add_argument("--sample", type=int, default=60, help="сколько профилей проверить")
+    ap.add_argument("--pages", type=int, default=5, help="how many of the latest pages of 100 stars to read")
+    ap.add_argument("--sample", type=int, default=60, help="how many profiles to check")
     ap.add_argument("--json", action="store_true")
+    # A console that cannot encode a character (cp1252, usernames in other scripts)
+    # must not crash the tool: replace instead of raising UnicodeEncodeError.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     a = ap.parse_args(argv)
     try:
         r = audit(a.repo, a.pages, a.sample)
     except RateLimited as e:
-        print("❌ " + str(e), file=sys.stderr)
+        print("ERROR: " + str(e), file=sys.stderr)
         return 2
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
         return 0
-    print("Репозиторий: {} · звёзд всего {}".format(r["repo"], r["stars_total"]))
-    print("Покрытие: " + r["coverage"])
-    print("Вердикт: " + r["verdict"])
+    print("Repository: {} | total stars {}".format(r["repo"], r["stars_total"]))
+    print("Coverage: " + r["coverage"])
+    print("Verdict: " + r["verdict"])
     if r["bursts"]:
-        print("Всплески (час UTC: звёзд):")
+        print("Bursts (hour UTC: stars):")
         for h, c in r["bursts"]:
             print("  {}: {}".format(h, c))
     for s in r["suspects"][:15]:
-        print("  подозрительный: {} ({})".format(s["login"], ", ".join(s["signals"])))
+        print("  suspicious: {} ({})".format(s["login"], ", ".join(s["signals"])))
     for n in r["notes"]:
-        print("⚠️ " + n)
-    print("Помните: аномалия не доказывает, что звёзды купил владелец.")
+        print("WARNING: " + n)
+    print("Remember: an anomaly does not prove the owner bought the stars.")
     return 0
 
 
