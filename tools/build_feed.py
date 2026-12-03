@@ -54,7 +54,14 @@ def added_at(relpath):
 def is_shallow():
     """True in a shallow clone (git clone --depth N): every essay would get the date
     of the one grafted commit, so the feed would be wrong."""
-    return git("rev-parse", "--is-shallow-repository") == "true"
+    try:
+        proc = subprocess.run(["git", "-C", ROOT, "rev-parse", "--git-path", "shallow"],
+                              capture_output=True, text=True)
+    except OSError:
+        return False  # no git / not a repo: other code reports that
+    path = proc.stdout.strip()
+    # git prints the path relative to ROOT; a shallow clone has this file.
+    return proc.returncode == 0 and bool(path) and os.path.exists(os.path.join(ROOT, path))
 
 
 def parse_post(text):
