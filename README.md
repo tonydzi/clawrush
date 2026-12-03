@@ -39,7 +39,7 @@ Nothing to configure. To rebuild the RSS feed after adding an essay: `python too
 python tools/build_feed.py --check   # exit 0: feed.xml matches longreads/; exit 1: feed.xml is stale
 python tools/_test_build_feed.py     # self-test of the feed builder
 ```
-Expected: the first prints `feed.xml up to date (<N> items)` and exits `0` (it also lists essays it skips because they are not committed yet; that is normal). The second ends with `GREEN` and `all checks passed`, exit `0`. Both are slow on a weak machine (the self-test took about two minutes here) because they call git.
+Expected: the first prints `feed.xml up to date (<N> items)` and exits `0` (it needs a git clone, not a ZIP download; an essay that is really not committed yet is skipped with a message, but a git failure is never reported that way: the run exits `1` with the file name and git's message). The second ends with `GREEN` and `all checks passed`, exit `0`. Both are slow on a weak machine (the self-test took about two minutes here) because they call git.
 
 ### Uninstall / rollback
 Delete the cloned folder. If you regenerated `feed.xml` and do not want it: `git checkout feed.xml`.

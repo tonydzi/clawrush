@@ -3,7 +3,10 @@
 
 No test framework, no network, no git writes. Exit 0 = green, 1 = red.
 """
+import contextlib
+import io
 import os
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -65,6 +68,85 @@ if ok:
     item = root.find("./channel/item")
     check("title survives escaping", item.findtext("title") == "A & B <tag>", item.findtext("title"))
     check("guid == link", item.findtext("guid") == item.findtext("link"))
+
+print("git failures (stubbed subprocess.run, no real git)")
+real_run = bf.subprocess.run
+
+
+def fake_run(handler):
+    def run(cmd, **kw):
+        rc, out, err = handler(cmd)
+        return subprocess.CompletedProcess(cmd, rc, out, err)
+    return run
+
+
+def with_stub(handler, fn):
+    bf.subprocess.run = fake_run(handler)
+    try:
+        return fn()
+    finally:
+        bf.subprocess.run = real_run
+
+
+def run_main_stubbed(handler):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = with_stub(handler, bf.main)
+    return code, out.getvalue() + err.getvalue()
+
+
+def raises_git_error(fn):
+    try:
+        fn()
+    except Exception as exc:  # GitError on the fixed code
+        return str(exc)
+    return None
+
+
+def follow_fails(cmd):
+    if "--follow" in cmd:
+        return 128, "", "fatal: Invalid path 'C:/old/abs/path': No such file or directory\n"
+    return 0, "2026-07-02T20:11:04+05:00\n", ""
+
+
+check("--follow failure falls back to the query without --follow",
+      with_stub(follow_fails, lambda: bf.added_at("longreads/x.md")) == "2026-07-02T20:11:04+05:00")
+
+check("git success with empty output still means not committed",
+      with_stub(lambda c: (0, "", ""), lambda: bf.added_at("longreads/x.md")) is None)
+
+
+def always_fails(cmd):
+    return 128, "", "fatal: something broke\nsecond line\n"
+
+
+msg = raises_git_error(lambda: with_stub(always_fails, lambda: bf.added_at("longreads/x.md")))
+check("git failure raises with file name and git's first stderr line",
+      msg is not None and "longreads/x.md" in msg and "fatal: something broke" in msg
+      and "second line" not in msg, repr(msg))
+
+code, text = run_main_stubbed(always_fails)
+check("failing git never reports 'not committed yet'", "not committed yet" not in text, text)
+check("failing git fails the run with git's message",
+      code == 1 and "fatal: something broke" in text, "%r %r" % (code, text))
+
+
+def not_a_repo(cmd):
+    return 128, "", "fatal: not a git repository (or any of the parent directories): .git\n"
+
+
+code, text = run_main_stubbed(not_a_repo)
+check("outside a git checkout: exit 1 and says a git clone is needed",
+      code == 1 and "git clone" in text and "not a git work tree" in text
+      and "no posts found" not in text and "not committed yet" not in text, "%r %r" % (code, text))
+
+
+def git_missing(cmd):
+    raise FileNotFoundError(2, "No such file or directory: 'git'")
+
+
+msg = raises_git_error(lambda: with_stub(lambda c: git_missing(c), bf.require_work_tree))
+check("missing git binary is reported as a GitError", msg is not None and "cannot run git" in msg, repr(msg))
 
 print("live repo")
 posts = bf.collect()
