@@ -141,6 +141,18 @@ check("outside a git checkout: exit 1 and says a git clone is needed",
       and "no posts found" not in text and "not committed yet" not in text, "%r %r" % (code, text))
 
 
+def history_fails(cmd):
+    if "rev-parse" in cmd:
+        return 0, "true\n", ""
+    return 128, "", "fatal: bad object HEAD\nsecond line\n"
+
+
+code, text = run_main_stubbed(history_fails)
+check("work tree ok but both history queries fail: exit 1, names file and git's message",
+      code == 1 and "longreads/" in text and ".md" in text and "fatal: bad object HEAD" in text
+      and "not committed yet" not in text, "%r %r" % (code, text))
+
+
 def git_missing(cmd):
     raise FileNotFoundError(2, "No such file or directory: 'git'")
 
