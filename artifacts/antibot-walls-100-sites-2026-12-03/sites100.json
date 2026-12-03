@@ -1,0 +1,502 @@
+[
+ {
+  "name": "google.com",
+  "url": "https://www.google.com/search?q=browser+automation",
+  "cat": "search"
+ },
+ {
+  "name": "chatgpt.com",
+  "url": "https://chatgpt.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "claude.com",
+  "url": "https://claude.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "facebook.com",
+  "url": "https://www.facebook.com/Meta/",
+  "cat": "social"
+ },
+ {
+  "name": "gemini.google.com",
+  "url": "https://gemini.google.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "grok.com",
+  "url": "https://grok.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "github.com",
+  "url": "https://github.com/microsoft/playwright",
+  "cat": "dev"
+ },
+ {
+  "name": "chat.z.ai",
+  "url": "https://chat.z.ai/",
+  "cat": "ai"
+ },
+ {
+  "name": "x.com",
+  "url": "https://x.com/anthropicai",
+  "cat": "social"
+ },
+ {
+  "name": "luma.com",
+  "url": "https://luma.com/discover",
+  "cat": "events"
+ },
+ {
+  "name": "youtube.com",
+  "url": "https://www.youtube.com/results?search_query=playwright",
+  "cat": "media"
+ },
+ {
+  "name": "chat.mistral.ai",
+  "url": "https://chat.mistral.ai/",
+  "cat": "ai"
+ },
+ {
+  "name": "notebook.google.com",
+  "url": "https://notebooklm.google.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "translate.google.com",
+  "url": "https://translate.google.com/",
+  "cat": "search"
+ },
+ {
+  "name": "duckduckgo.com",
+  "url": "https://duckduckgo.com/?q=browser+automation",
+  "cat": "search"
+ },
+ {
+  "name": "calendly.com",
+  "url": "https://calendly.com/",
+  "cat": "saas"
+ },
+ {
+  "name": "amazon.de",
+  "url": "https://www.amazon.de/s?k=usb+c+kabel",
+  "cat": "shop"
+ },
+ {
+  "name": "platform.openai.com",
+  "url": "https://platform.openai.com/docs/overview",
+  "cat": "ai"
+ },
+ {
+  "name": "reddit.com",
+  "url": "https://www.reddit.com/r/LocalLLaMA/",
+  "cat": "social"
+ },
+ {
+  "name": "app.gitbook.com",
+  "url": "https://www.gitbook.com/",
+  "cat": "saas"
+ },
+ {
+  "name": "arxiv.org",
+  "url": "https://arxiv.org/list/cs.AI/recent",
+  "cat": "research"
+ },
+ {
+  "name": "airbnb.com",
+  "url": "https://www.airbnb.com/s/Lisbon/homes",
+  "cat": "travel"
+ },
+ {
+  "name": "airtable.com",
+  "url": "https://www.airtable.com/",
+  "cat": "saas"
+ },
+ {
+  "name": "threads.com",
+  "url": "https://www.threads.com/@threads",
+  "cat": "social"
+ },
+ {
+  "name": "linkedin.com",
+  "url": "https://www.linkedin.com/jobs/search/?keywords=ai%20engineer",
+  "cat": "jobs"
+ },
+ {
+  "name": "coingecko.com",
+  "url": "https://www.coingecko.com/",
+  "cat": "finance"
+ },
+ {
+  "name": "instagram.com",
+  "url": "https://www.instagram.com/instagram/",
+  "cat": "social"
+ },
+ {
+  "name": "openrouter.ai",
+  "url": "https://openrouter.ai/models",
+  "cat": "ai"
+ },
+ {
+  "name": "cursor.com",
+  "url": "https://cursor.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "sessionize.com",
+  "url": "https://sessionize.com/",
+  "cat": "events"
+ },
+ {
+  "name": "jobs.ashbyhq.com",
+  "url": "https://jobs.ashbyhq.com/openai",
+  "cat": "jobs"
+ },
+ {
+  "name": "ebay.com",
+  "url": "https://www.ebay.com/sch/i.html?_nkw=mac+mini",
+  "cat": "shop"
+ },
+ {
+  "name": "workatastartup.com",
+  "url": "https://www.workatastartup.com/jobs",
+  "cat": "jobs"
+ },
+ {
+  "name": "roblox.com",
+  "url": "https://www.roblox.com/charts",
+  "cat": "media"
+ },
+ {
+  "name": "scholar.google.com",
+  "url": "https://scholar.google.com/scholar?q=browser+agents",
+  "cat": "research"
+ },
+ {
+  "name": "producthunt.com",
+  "url": "https://www.producthunt.com/",
+  "cat": "media"
+ },
+ {
+  "name": "amazon.com",
+  "url": "https://www.amazon.com/s?k=usb+c+cable",
+  "cat": "shop"
+ },
+ {
+  "name": "partiful.com",
+  "url": "https://partiful.com/",
+  "cat": "events"
+ },
+ {
+  "name": "manus.im",
+  "url": "https://manus.im/",
+  "cat": "ai"
+ },
+ {
+  "name": "chat.deepseek.com",
+  "url": "https://www.deepseek.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "openai.com",
+  "url": "https://openai.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "orcid.org",
+  "url": "https://orcid.org/",
+  "cat": "research"
+ },
+ {
+  "name": "maps.google.com",
+  "url": "https://www.google.com/maps/place/Lisbon",
+  "cat": "search"
+ },
+ {
+  "name": "linktr.ee",
+  "url": "https://linktr.ee/",
+  "cat": "saas"
+ },
+ {
+  "name": "figma.com",
+  "url": "https://www.figma.com/",
+  "cat": "saas"
+ },
+ {
+  "name": "lego.com",
+  "url": "https://www.lego.com/en-us",
+  "cat": "shop"
+ },
+ {
+  "name": "willhaben.at",
+  "url": "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=fahrrad",
+  "cat": "shop"
+ },
+ {
+  "name": "t.me",
+  "url": "https://t.me/s/durov",
+  "cat": "social"
+ },
+ {
+  "name": "dev.to",
+  "url": "https://dev.to/",
+  "cat": "dev"
+ },
+ {
+  "name": "hackernoon.com",
+  "url": "https://hackernoon.com/",
+  "cat": "media"
+ },
+ {
+  "name": "semanticscholar.org",
+  "url": "https://www.semanticscholar.org/search?q=browser%20agents",
+  "cat": "research"
+ },
+ {
+  "name": "wellfound.com",
+  "url": "https://wellfound.com/jobs",
+  "cat": "jobs"
+ },
+ {
+  "name": "habr.com",
+  "url": "https://habr.com/ru/feed/",
+  "cat": "media"
+ },
+ {
+  "name": "ikea.com",
+  "url": "https://www.ikea.com/pt/en/",
+  "cat": "shop"
+ },
+ {
+  "name": "codepen.io",
+  "url": "https://codepen.io/trending",
+  "cat": "dev"
+ },
+ {
+  "name": "chromewebstore.google.com",
+  "url": "https://chromewebstore.google.com/",
+  "cat": "dev"
+ },
+ {
+  "name": "old.reddit.com",
+  "url": "https://old.reddit.com/r/LocalLLaMA/",
+  "cat": "social"
+ },
+ {
+  "name": "notion.so",
+  "url": "https://www.notion.com/",
+  "cat": "saas"
+ },
+ {
+  "name": "sixt.com",
+  "url": "https://www.sixt.com/",
+  "cat": "travel"
+ },
+ {
+  "name": "gitlab.com",
+  "url": "https://gitlab.com/explore/projects",
+  "cat": "dev"
+ },
+ {
+  "name": "booking.com",
+  "url": "https://www.booking.com/city/pt/lisbon.html",
+  "cat": "travel"
+ },
+ {
+  "name": "amazon.es",
+  "url": "https://www.amazon.es/s?k=cable+usb+c",
+  "cat": "shop"
+ },
+ {
+  "name": "perplexity.ai",
+  "url": "https://www.perplexity.ai/",
+  "cat": "ai"
+ },
+ {
+  "name": "job-boards.greenhouse.io",
+  "url": "https://job-boards.greenhouse.io/anthropic",
+  "cat": "jobs"
+ },
+ {
+  "name": "ycombinator.com",
+  "url": "https://www.ycombinator.com/companies",
+  "cat": "jobs"
+ },
+ {
+  "name": "zillow.com",
+  "url": "https://www.zillow.com/palo-alto-ca/",
+  "cat": "realestate"
+ },
+ {
+  "name": "woom.com",
+  "url": "https://woom.com/en_US",
+  "cat": "shop"
+ },
+ {
+  "name": "discord.com",
+  "url": "https://discord.com/",
+  "cat": "social"
+ },
+ {
+  "name": "cerebralvalley.ai",
+  "url": "https://cerebralvalley.ai/",
+  "cat": "events"
+ },
+ {
+  "name": "granola.ai",
+  "url": "https://www.granola.ai/",
+  "cat": "ai"
+ },
+ {
+  "name": "leroymerlin.pt",
+  "url": "https://www.leroymerlin.pt/",
+  "cat": "shop"
+ },
+ {
+  "name": "tiktok.com",
+  "url": "https://www.tiktok.com/@tiktok",
+  "cat": "social"
+ },
+ {
+  "name": "news.ycombinator.com",
+  "url": "https://news.ycombinator.com/",
+  "cat": "media"
+ },
+ {
+  "name": "medium.com",
+  "url": "https://medium.com/tag/artificial-intelligence",
+  "cat": "media"
+ },
+ {
+  "name": "support.claude.com",
+  "url": "https://support.claude.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "pt.iherb.com",
+  "url": "https://pt.iherb.com/",
+  "cat": "shop"
+ },
+ {
+  "name": "hetzner.com",
+  "url": "https://www.hetzner.com/cloud",
+  "cat": "dev"
+ },
+ {
+  "name": "socallinuxexpo.org",
+  "url": "https://www.socallinuxexpo.org/",
+  "cat": "events"
+ },
+ {
+  "name": "kuantokusta.pt",
+  "url": "https://www.kuantokusta.pt/",
+  "cat": "shop"
+ },
+ {
+  "name": "mercedes-benz.de",
+  "url": "https://www.mercedes-benz.de/",
+  "cat": "shop"
+ },
+ {
+  "name": "worten.pt",
+  "url": "https://www.worten.pt/",
+  "cat": "shop"
+ },
+ {
+  "name": "pypi.org",
+  "url": "https://pypi.org/project/playwright/",
+  "cat": "dev"
+ },
+ {
+  "name": "etherscan.io",
+  "url": "https://etherscan.io/",
+  "cat": "finance"
+ },
+ {
+  "name": "huggingface.co",
+  "url": "https://huggingface.co/models",
+  "cat": "ai"
+ },
+ {
+  "name": "crunchbase.com",
+  "url": "https://www.crunchbase.com/organization/anthropic",
+  "cat": "research"
+ },
+ {
+  "name": "olx.pt",
+  "url": "https://www.olx.pt/",
+  "cat": "shop"
+ },
+ {
+  "name": "pt.aliexpress.com",
+  "url": "https://pt.aliexpress.com/",
+  "cat": "shop"
+ },
+ {
+  "name": "developers.google.com",
+  "url": "https://developers.google.com/",
+  "cat": "dev"
+ },
+ {
+  "name": "academia.edu",
+  "url": "https://www.academia.edu/",
+  "cat": "research"
+ },
+ {
+  "name": "play.google.com",
+  "url": "https://play.google.com/store/apps",
+  "cat": "dev"
+ },
+ {
+  "name": "mistral.ai",
+  "url": "https://mistral.ai/",
+  "cat": "ai"
+ },
+ {
+  "name": "decathlon.pt",
+  "url": "https://www.decathlon.pt/",
+  "cat": "shop"
+ },
+ {
+  "name": "bahn.de",
+  "url": "https://www.bahn.de/",
+  "cat": "travel"
+ },
+ {
+  "name": "lesswrong.com",
+  "url": "https://www.lesswrong.com/",
+  "cat": "research"
+ },
+ {
+  "name": "apple.com",
+  "url": "https://www.apple.com/",
+  "cat": "shop"
+ },
+ {
+  "name": "zenodo.org",
+  "url": "https://zenodo.org/",
+  "cat": "research"
+ },
+ {
+  "name": "en.wikipedia.org",
+  "url": "https://en.wikipedia.org/wiki/Headless_browser",
+  "cat": "research"
+ },
+ {
+  "name": "anthropic.com",
+  "url": "https://www.anthropic.com/",
+  "cat": "ai"
+ },
+ {
+  "name": "indeed.com",
+  "url": "https://www.indeed.com/jobs?q=ai+engineer",
+  "cat": "jobs"
+ },
+ {
+  "name": "nvidia.wd5.myworkdayjobs.com",
+  "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+  "cat": "jobs"
+ }
+]

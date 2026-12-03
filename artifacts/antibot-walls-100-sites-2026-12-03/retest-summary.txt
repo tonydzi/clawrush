@@ -1,0 +1,6 @@
+patchright-chrome-hl: loads OK 0/54, sites OK 2/2: 0/27
+patchright-chrome: loads OK 42/54, sites OK 2/2: 21/27
+headless 0/2 but window 2/2: ['academia.edu', 'chatgpt.com', 'coingecko.com', 'decathlon.pt', 'ebay.com', 'etherscan.io', 'google.com', 'indeed.com', 'kuantokusta.pt', 'lego.com', 'medium.com', 'old.reddit.com', 'olx.pt', 'openai.com', 'platform.openai.com', 'producthunt.com', 'pt.iherb.com', 'scholar.google.com', 'sixt.com', 'worten.pt', 'x.com']
+window 0/2: ['chat.mistral.ai', 'codepen.io', 'crunchbase.com', 'leroymerlin.pt', 'reddit.com', 'zillow.com']
+headless any OK: []
+mixed: {}
