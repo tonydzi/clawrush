@@ -90,6 +90,8 @@ try:
                           capture_output=True, text=True)
     check("could make a --depth 1 test clone", made.returncode == 0, made.stderr.strip())
     if made.returncode == 0:
+        # git clone copies committed files; test the working-tree script instead.
+        shutil.copy(os.path.join(bf.ROOT, "tools", "build_feed.py"), os.path.join(clone, "tools", "build_feed.py"))
         feed = os.path.join(clone, "feed.xml")
         with open(feed, "a", encoding="utf-8") as fh:
             fh.write("<!-- marker -->\n")  # a stale feed: a rebuild would overwrite it
