@@ -51,6 +51,19 @@ def added_at(relpath):
     return lines[-1] if lines else None
 
 
+def is_shallow():
+    """True in a shallow clone (git clone --depth N): every essay would get the date
+    of the one grafted commit, so the feed would be wrong."""
+    try:
+        proc = subprocess.run(["git", "-C", ROOT, "rev-parse", "--git-path", "shallow"],
+                              capture_output=True, text=True)
+    except OSError:
+        return False  # no git / not a repo: other code reports that
+    path = proc.stdout.strip()
+    # git prints the path relative to ROOT; a shallow clone has this file.
+    return proc.returncode == 0 and bool(path) and os.path.exists(os.path.join(ROOT, path))
+
+
 def parse_post(text):
     """(title, summary) from a markdown essay. Title = first '# ' heading."""
     title, summary = None, ""
@@ -140,6 +153,11 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="verify feed.xml is current; change nothing")
     args = ap.parse_args()
+    if is_shallow():
+        print("ERROR: this is a shallow clone, so essay dates cannot be read from git "
+              "history. Run: git fetch --unshallow   (feed.xml was not touched)",
+              file=sys.stderr)
+        return 1
 
     posts = collect()
     if not posts:
