@@ -39,14 +39,57 @@ MAX_ITEMS = 40
 SUMMARY_CHARS = 300
 
 
+class GitError(Exception):
+    """A git command failed (non-zero exit, or git could not be started)."""
+
+
 def git(*args):
-    return subprocess.run(["git", "-C", ROOT] + list(args),
-                          capture_output=True, text=True).stdout.strip()
+    """stdout of a git command. Raises GitError with git's own message on failure,
+    so an empty result always means "git succeeded and printed nothing"."""
+    try:
+        proc = subprocess.run(["git", "-C", ROOT] + list(args),
+                              capture_output=True, text=True)
+    except OSError as exc:
+        raise GitError("cannot run git: %s" % exc)
+    if proc.returncode != 0:
+        lines = [ln for ln in (proc.stderr or "").splitlines() if ln.strip()]
+        raise GitError(lines[0].strip() if lines else "git exited with code %d" % proc.returncode)
+    return proc.stdout.strip()
+
+
+def require_work_tree():
+    """Exit-worthy check: the dates come from git history, so a plain folder
+    (for example GitHub's "Download ZIP") cannot build the feed."""
+    try:
+        inside = git("rev-parse", "--is-inside-work-tree") == "true"
+        detail = ""
+    except GitError as exc:
+        inside, detail = False, " (%s)" % exc
+    if not inside:
+        raise GitError("%s is not a git work tree%s. build_feed.py reads essay dates "
+                       "from git history, so it needs a git clone (git clone %s), "
+                       "not a ZIP download." % (ROOT, detail, REPO_URL))
 
 
 def added_at(relpath):
-    """ISO date of the commit that first added the file; None if never committed."""
-    out = git("log", "--diff-filter=A", "--follow", "--format=%aI", "--", relpath)
+    """ISO date of the commit that first added the file; None if never committed.
+
+    Asks with --follow first, so a renamed essay keeps its original add date. If that
+    query fails (git for Windows rejects an absolute drive path in old history), it
+    asks again without --follow and warns on stderr, because the date is then the first
+    add under the current name and may be a rename date. Raises GitError (naming the
+    file) only when both queries fail.
+    """
+    try:
+        out = git("log", "--diff-filter=A", "--follow", "--format=%aI", "--", relpath)
+    except GitError as exc:
+        follow_error = str(exc)
+        try:
+            out = git("log", "--diff-filter=A", "--format=%aI", "--", relpath)
+        except GitError as exc2:
+            raise GitError("%s: %s" % (relpath, exc2))
+        print("warn: %s: --follow failed (%s); dated by its first add under this name"
+              % (relpath, follow_error), file=sys.stderr)
     lines = [ln for ln in out.splitlines() if ln.strip()]
     return lines[-1] if lines else None
 
@@ -159,7 +202,12 @@ def main():
               file=sys.stderr)
         return 1
 
-    posts = collect()
+    try:
+        require_work_tree()
+        posts = collect()
+    except GitError as exc:
+        print("ERROR: %s" % exc, file=sys.stderr)
+        return 1
     if not posts:
         print("ERROR: no posts found in %s/ — refusing to write an empty feed" % SRC_DIR)
         return 1
