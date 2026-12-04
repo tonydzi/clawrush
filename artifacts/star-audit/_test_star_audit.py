@@ -44,6 +44,12 @@ class T(unittest.TestCase):
         self.assertEqual(sa.assess(50, 2, [])[0], "green")
         self.assertEqual(sa.assess(50, 12, [("2024-07-09 05:00", 40)])[0], "red")
 
+    def test_red_text_reports_share_of_checked_profiles(self):
+        # 30 of 50 checked profiles are flagged: the share is 60% of the CHECKED ones.
+        text = sa.assess(50, 30, [])[1]
+        self.assertIn("60% of checked profiles flagged", text)
+        self.assertNotIn("of flagged profiles", text)
+
     def test_verdict_text_is_english_ascii(self):
         for args in ((5, 5, []), (50, 30, []), (50, 10, []), (50, 2, [])):
             text = sa.verdict(*args)

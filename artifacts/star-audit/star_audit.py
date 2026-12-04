@@ -68,7 +68,7 @@ def assess(n_checked, n_suspect, bursts):
             n_checked, MIN_SAMPLE)
     share = n_suspect / n_checked
     if share >= 0.4 or (bursts and share >= 0.2):
-        return "red", "red: many signals worth a manual check ({:.0%} of flagged profiles)".format(share)
+        return "red", "red: many signals worth a manual check ({:.0%} of checked profiles flagged)".format(share)
     if share >= 0.15 or bursts:
         return "yellow", "yellow: anomalies found, check by hand ({:.0%} flagged)".format(share)
     return "green", "green: few signals by this heuristic ({:.0%} flagged)".format(share)
