@@ -40,6 +40,16 @@ print("rfc822")
 check("iso -> rfc822 utc", bf.rfc822("2026-07-31T21:57:26-07:00") == "Sat, 01 Aug 2026 04:57:26 +0000",
       bf.rfc822("2026-07-31T21:57:26-07:00"))
 
+check("rfc822 accepts a trailing Z like +00:00",
+      bf.rfc822("2026-10-26T06:14:58Z") == bf.rfc822("2026-10-26T06:14:58+00:00") ==
+      "Mon, 26 Oct 2026 06:14:58 +0000", bf.rfc822("2026-10-26T06:14:58Z"))
+check("parse_iso leaves offsets alone",
+      bf.parse_iso("2026-07-31T21:57:26-07:00").utcoffset().total_seconds() == -7 * 3600)
+zmixed = [{"iso": "2026-10-26T06:14:58Z"}, {"iso": "2026-10-26T06:14:59+00:00"}]
+check("a Z timestamp sorts by instant with +00:00 ones",
+      [p["iso"] for p in sorted(zmixed, key=lambda p: bf.parse_iso(p["iso"]), reverse=True)] ==
+      ["2026-10-26T06:14:59+00:00", "2026-10-26T06:14:58Z"])
+
 print("ordering and links (regressions found by an external review, 2026-08-01)")
 mixed = [{"title": "later", "summary": "", "link": "http://x/a", "iso": "2026-07-31T23:00:00-10:00"},
          {"title": "earlier", "summary": "", "link": "http://x/b", "iso": "2026-08-01T01:00:00+14:00"}]
@@ -188,7 +198,7 @@ print("live repo")
 posts = bf.collect()
 check("finds essays in longreads/", len(posts) > 0, "%d found" % len(posts))
 check("every post has a date", all(p["iso"] for p in posts))
-inst = [bf.datetime.fromisoformat(p["iso"]).astimezone(bf.timezone.utc) for p in posts]
+inst = [bf.parse_iso(p["iso"]).astimezone(bf.timezone.utc) for p in posts]
 check("sorted newest first (by instant — this repo really does hold mixed offsets)",
       all(inst[i] >= inst[i + 1] for i in range(len(inst) - 1)))
 try:

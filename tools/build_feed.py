@@ -158,13 +158,24 @@ def collect():
     # Sort on the parsed instant, NOT on the ISO string: commits come from machines
     # in different timezones, and "…T01:00+14:00" sorts after "…T23:00-10:00" as text
     # while being three hours EARLIER in real time.
-    posts.sort(key=lambda p: datetime.fromisoformat(p["iso"]).astimezone(timezone.utc),
+    posts.sort(key=lambda p: parse_iso(p["iso"]).astimezone(timezone.utc),
                reverse=True)
     return posts[:MAX_ITEMS]
 
 
+def parse_iso(s):
+    """datetime.fromisoformat() that also takes a trailing "Z".
+
+    git 2.45+ prints UTC author dates as "...Z"; fromisoformat() accepts that
+    only from Python 3.11, so it is turned into "+00:00" first.
+    """
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
+    return datetime.fromisoformat(s)
+
+
 def rfc822(iso):
-    return format_datetime(datetime.fromisoformat(iso).astimezone(timezone.utc))
+    return format_datetime(parse_iso(iso).astimezone(timezone.utc))
 
 
 def render(posts, built_at):
