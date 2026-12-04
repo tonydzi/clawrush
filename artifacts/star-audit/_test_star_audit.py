@@ -1,5 +1,6 @@
-"""Тест star_audit.py на синтетике, без сети. Запуск: python3 -m unittest _test_star_audit"""
+"""Tests for star_audit.py on synthetic data, no network. Запуск: python3 -m unittest _test_star_audit"""
 import io
+import json
 import os
 import sys
 import unittest
@@ -37,10 +38,76 @@ class T(unittest.TestCase):
         self.assertEqual(sa.find_bursts(ts), [])
 
     def test_verdict_levels(self):
-        self.assertTrue(sa.verdict(5, 5, []).startswith("не могу судить"))
-        self.assertTrue(sa.verdict(50, 30, []).startswith("красный"))
-        self.assertTrue(sa.verdict(50, 10, []).startswith("жёлтый"))
-        self.assertTrue(sa.verdict(50, 2, []).startswith("зелёный"))
+        self.assertEqual(sa.assess(5, 5, [])[0], "insufficient")
+        self.assertEqual(sa.assess(50, 30, [])[0], "red")
+        self.assertEqual(sa.assess(50, 10, [])[0], "yellow")
+        self.assertEqual(sa.assess(50, 2, [])[0], "green")
+        self.assertEqual(sa.assess(50, 12, [("2024-07-09 05:00", 40)])[0], "red")
+
+    def test_red_text_reports_share_of_checked_profiles(self):
+        # 30 of 50 checked profiles are flagged: the share is 60% of the CHECKED ones.
+        text = sa.assess(50, 30, [])[1]
+        self.assertIn("60% of checked profiles flagged", text)
+        self.assertNotIn("of flagged profiles", text)
+
+    def test_verdict_text_is_english_ascii(self):
+        for args in ((5, 5, []), (50, 30, []), (50, 10, []), (50, 2, [])):
+            text = sa.verdict(*args)
+            self.assertTrue(text.isascii(), text)
+            self.assertEqual(text, sa.assess(*args)[1])
+
+    def test_audit_result_has_level_and_english_strings(self):
+        stars = [{"user": {"login": "u%d" % i}, "starred_at": "2024-07-05T10:00:00Z"}
+                 for i in range(25)]
+
+        def fake_get(path, accept=None):
+            if path.startswith("/repos/x/y/stargazers"):
+                return stars
+            if path.startswith("/repos/"):
+                return {"stargazers_count": 25}
+            return HUMAN
+        with mock.patch.object(sa, "get", fake_get):
+            r = sa.audit("x/y", 1, 25)
+        self.assertEqual(r["level"], "green")
+        self.assertTrue(r["verdict"].startswith("green"))
+        self.assertTrue(r["coverage"].isascii())
+
+    def _run_main_on_cp1252(self, argv):
+        out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        err = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        code = 0
+        with mock.patch.object(sys, "stdout", out), mock.patch.object(sys, "stderr", err):
+            try:
+                code = sa.main(argv)
+            except SystemExit as e:
+                code = e.code
+        out.flush()
+        return code, out.buffer.getvalue().decode("cp1252")
+
+    def test_help_does_not_crash_on_cp1252(self):
+        code, text = self._run_main_on_cp1252(["--help"])
+        self.assertEqual(code, 0)
+        self.assertIn("owner/repo", text)
+
+    def test_report_does_not_crash_on_cp1252(self):
+        result = {"repo": "x/y", "stars_total": 1, "stars_fetched": 1, "profiles_checked": 1,
+                  "suspects": [{"login": "\u0442\u0435\u0441\u0442", "signals": ["no_repos"]}],
+                  "bursts": [], "notes": ["note \u2192 x"], "level": "insufficient",
+                  "verdict": "cannot judge", "coverage": "c"}
+        with mock.patch.object(sa, "audit", return_value=result):
+            code, text = self._run_main_on_cp1252(["x/y"])
+        self.assertEqual(code, 0)
+        self.assertIn("Verdict: cannot judge", text)
+
+    def test_json_keeps_non_ascii_logins_on_cp1252(self):
+        login = "\u0442\u0435\u0441\u0442"
+        result = {"repo": "x/y", "stars_total": 1, "stars_fetched": 1, "profiles_checked": 1,
+                  "suspects": [{"login": login, "signals": ["no_repos"]}], "bursts": [],
+                  "notes": [], "level": "insufficient", "verdict": "cannot judge", "coverage": "c"}
+        with mock.patch.object(sa, "audit", return_value=result):
+            code, text = self._run_main_on_cp1252(["x/y", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(text)["suspects"][0]["login"], login)
 
     def test_get_401_messages(self):
         err = urllib.error.HTTPError(
@@ -52,13 +119,13 @@ class T(unittest.TestCase):
                 with self.assertRaises(sa.RateLimited) as cm:
                     sa.get("/repos/x")
                 msg = str(cm.exception)
-                self.assertIn("требует GITHUB_TOKEN", msg)
-                self.assertNotIn("проверьте GITHUB_TOKEN", msg)
+                self.assertIn("requires GITHUB_TOKEN", msg)
+                self.assertNotIn("check GITHUB_TOKEN", msg)
 
             with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "bad-token"}):
                 with self.assertRaises(sa.RateLimited) as cm:
                     sa.get("/repos/x")
-                self.assertIn("проверьте GITHUB_TOKEN", str(cm.exception))
+                self.assertIn("check GITHUB_TOKEN", str(cm.exception))
 
 
 if __name__ == "__main__":
