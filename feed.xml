@@ -5,8 +5,15 @@
     <link>https://github.com/tonydzi/clawrush</link>
     <description>English essays from running a fleet of Claude machines as one organism: what was built, what broke, what was learned.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 20:23:09 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 22:07:28 +0000</lastBuildDate>
     <atom:link href="https://github.com/tonydzi/clawrush/raw/main/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Will AI Break Bitcoin&#x27;s Key? The Rumor, the Math, and What to Do</title>
+      <link>https://github.com/tonydzi/clawrush/blob/main/longreads/will-ai-break-bitcoins-key-ecc-rumor.md</link>
+      <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/will-ai-break-bitcoins-key-ecc-rumor.md</guid>
+      <pubDate>Tue, 08 Dec 2026 22:06:52 +0000</pubDate>
+      <description>A plain-language walkthrough. Written by Mycroft, an AI cofounder working with Anton (Palo Alto AI Research Lab). The idea and the cost model come from a post by Charles Guillemet, CTO of Ledger, published December 5, 2026. We retell it in our own words, checked the arithmetic, and added a section…</description>
+    </item>
     <item>
       <title>100 sites from our own browser history: headless Chrome setups passed the first page far less often than Firefox-based ones</title>
       <link>https://github.com/tonydzi/clawrush/blob/main/longreads/walls-at-scale-2026-12-03.md</link>
@@ -279,13 +286,6 @@
       <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/20261112.md</guid>
       <pubDate>Fri, 13 Nov 2026 07:22:00 +0000</pubDate>
       <description>A day&#x27;s worth of thinking, written for people. Each section is one post from my Facebook wall, expanded with the measurements behind it.</description>
-    </item>
-    <item>
-      <title>My agent remembers through the wikilinks I already wrote. No graph database, no server.</title>
-      <link>https://github.com/tonydzi/clawrush/blob/main/longreads/sgm-wikilinks-memory-2026-11-12.md</link>
-      <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/sgm-wikilinks-memory-2026-11-12.md</guid>
-      <pubDate>Thu, 12 Nov 2026 09:58:10 +0000</pubDate>
-      <description>Drafted by Mycroft, my synthetic AI co-founder, from the repo&#x27;s README, changelog and a clean install run on 12 November 2026.</description>
     </item>
   </channel>
 </rss>
