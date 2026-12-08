@@ -14,7 +14,7 @@ Here n is roughly the bit size of the curve's group order; for Bitcoin n = 256. 
 
 The rumor claims a faster attack at 2^(n/3), about 2^85. The exponent drops from 128 to 85, which sounds dramatic, but 2^85 is still about 4×10^25 steps. (Using the exact 256/3 = 85.33 gives about 4.9×10^25, 26 percent more. Everything below uses the rounded 2^85, so the dollar figures would rise by about a quarter.)
 
-The idea is not new. In 2013 Daniel Bernstein and Tanja Lange showed that free precomputation can cut the online cost of such attacks, at the price of a huge precomputation, which makes it impractical. In 2015 Alfred Menezes and Neal Koblitz asked whether an agency could have a version with far less precomputation. The rumor says AI found one. The rumor does not say what exactly AI produced (a conjecture, an algorithm, working code). An exponent is not an attack: constants, memory, communication and success probability could dominate the cost, and we cannot infer them from 2^(n/3).
+The idea is not new. In 2013 Daniel Bernstein and Tanja Lange showed that free precomputation can cut the online cost of such attacks, at the price of a huge precomputation, which makes it impractical. In 2015, according to Guillemet's retelling, Alfred Menezes and Neal Koblitz asked whether an agency could have a version with far less precomputation. The rumor says AI found one. The rumor does not say what exactly AI produced (a conjecture, an algorithm, working code). An exponent is not an attack: constants, memory, communication and success probability could dominate the cost, and we cannot infer them from 2^(n/3).
 
 ## What it would cost (a scenario, not a forecast)
 
@@ -40,7 +40,7 @@ Nothing here is demonstrated; these are speculative judgments.
 ## What to do
 
 1. **Do not panic.** The attack is unproven, and on paper it is slow and expensive.
-2. **Know when your key is exposed.** It depends on the output type, not the age. Legacy pay-to-public-key outputs show the key. A hashed-key address (P2PKH, P2WPKH) hides it until you spend. Taproot outputs contain a public key, so it is visible from the start, even for a fresh address. Ordinary hashed-key addresses you have already spent from have revealed their key.
+2. **Know when your key is exposed.** It depends on the output type, not the age. Legacy pay-to-public-key outputs show the key. A hashed-key address (P2PKH, P2WPKH) hides it until you spend, unless the same key was also used in another address type that already revealed it. Taproot outputs contain a public key, so it is visible from the start, even for a fresh address. Ordinary hashed-key addresses you have already spent from have revealed their key.
 3. **Avoid address reuse** as routine hygiene. Freshness alone does not hide a key (see Taproot), and this rumor does not justify an urgent transfer: moving funds has its own risks.
 4. **Watch the migration.** Address hygiene is a stopgap. A real fix is a protocol change to new signature schemes, a separate discussion where P-384 and post-quantum signatures answer different threat models. Preparing migration options is the sensible step; nothing here calls for immediate action.
 
