@@ -1,0 +1,318 @@
+{
+ "models": {
+  "claude-haiku-low": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 2,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 14,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "claude-sonnet-med": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 12,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 0,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "claude-opus-high": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 13,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 3,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "gpt6.2-sol-low": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 13,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "gpt6.2-sol-high": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 13,
+    "B": 14,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "grok4.7-low": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 14,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 0,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "grok4.7-high": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 0,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "composer2.5": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 11,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "grok4.7-medium": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 14,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 0,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "gpt6.2-sol-medium": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 12,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 1,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  },
+  "gemini-agy": {
+   "R1": {
+    "n": 15,
+    "paired": 15,
+    "A": 13,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "R2": {
+    "n": 15,
+    "paired": 15,
+    "A": 10,
+    "B": 15,
+    "answered_A": 15,
+    "answered_B": 15
+   },
+   "F": {
+    "n": 20,
+    "paired": 20,
+    "A": 16,
+    "B": 16,
+    "answered_A": 20,
+    "answered_B": 20
+   }
+  }
+ },
+ "per_question_sign_test": {
+  "R1": {
+   "questions": 15,
+   "more_right_with_graph": 14,
+   "fewer_right_with_graph": 0,
+   "sign_test_p": 0.0001220703125,
+   "answer_pairs_fixed": 71,
+   "answer_pairs_broken": 1
+  },
+  "R2": {
+   "questions": 15,
+   "more_right_with_graph": 15,
+   "fewer_right_with_graph": 0,
+   "sign_test_p": 6.103515625e-05,
+   "answer_pairs_fixed": 147,
+   "answer_pairs_broken": 0
+  },
+  "F": {
+   "questions": 20,
+   "more_right_with_graph": 0,
+   "fewer_right_with_graph": 2,
+   "sign_test_p": 0.5,
+   "answer_pairs_fixed": 0,
+   "answer_pairs_broken": 2
+  }
+ },
+ "n_questions": 50,
+ "seed": 20261208
+}
