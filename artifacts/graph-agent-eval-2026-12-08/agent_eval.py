@@ -282,9 +282,14 @@ def segs(s):
 
 
 def words(s):
-    """Слова и числа в нижнем регистре; разделители внутри числа снимаются: «$1,250» -> ["1250"], «Северный-мост» -> ["северный", "мост"]."""
-    s = re.sub(r"(?<=\d)[,.\s](?=\d)", "", str(s).lower())
-    return re.findall(r"\w+", s.replace("_", " "))
+    """Слова и числа в нижнем регистре: «$1,250» -> ["1250"], «37,5» -> ["37.5"], «Северный-мост» -> ["северный", "мост"].
+
+    Снимается только группировка тысяч (запятая или пробел перед ровно тремя цифрами); десятичная запятая
+    становится точкой, и «1.25» не равно «125» (финальная панель Codex, 09.12).
+    """
+    s = re.sub(r"(?<=\d)[,\s](?=\d{3}(?!\d))", "", str(s).lower())
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
+    return re.findall(r"\w+(?:\.\d+)?", s.replace("_", " "))  # «dr26» одно слово: префикс ID не отбрасывается
 
 
 def _run(small, big):
@@ -353,7 +358,11 @@ def score():
         for fam in ("R1", "R2", "F"):
             fq = [q for q in qs if q["fam"] == fam]
             both = [q for q in fq if q["id"] in ans["A"] and q["id"] in ans["B"]]
+            named_wrong = {m: sum(1 for q in fq if str(ans[m].get(q["id"], "?")).strip() not in ("", "?")
+                                  and not correct(q, ans[m].get(q["id"]))) for m in ("A", "B")}
             row[fam] = {"n": len(fq), "paired": len(both),
+                        # Назван ответ (не «?»), но неверный: число «46 -> 0» в статье считается отсюда.
+                        "named_wrong_A": named_wrong["A"], "named_wrong_B": named_wrong["B"],
                         "A": sum(correct(q, ans["A"].get(q["id"])) for q in fq),
                         "B": sum(correct(q, ans["B"].get(q["id"])) for q in fq),
                         "answered_A": sum(q["id"] in ans["A"] for q in fq), "answered_B": sum(q["id"] in ans["B"] for q in fq)}

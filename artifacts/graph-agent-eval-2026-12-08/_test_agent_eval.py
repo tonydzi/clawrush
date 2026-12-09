@@ -307,3 +307,45 @@ def test_correct_f_respects_token_boundaries(truth, answer, expected):
     """Защищает от совпадений внутри слов, чисел и кодов, сохраняя допустимые сокращения."""
     question = {"fam": "F", "truth": [truth]}
     assert e.correct(question, answer) is expected
+
+
+@pytest.mark.parametrize(
+    ("truth", "answer", "expected"),
+    [
+        ("1.25", "125", False),
+        ("$1,250", "1250", True),
+        ("$37,5", "37,5", True),
+        ("37,5", "37.5", True),
+        ("1,250", "1.250", False),
+    ],
+)
+def test_correct_f_numeric_formats(truth, answer, expected):
+    """Защищает различие между десятичным разделителем и группировкой тысяч."""
+    assert e.correct({"fam": "F", "truth": [truth]}, answer) is expected
+
+
+def test_score_counts_named_wrong_answers(tmp_path, monkeypatch):
+    """Защищает раздельный подсчёт неверных ответов A и B с исключением «?»."""
+    qfile = tmp_path / "questions.json"
+    questions = [
+        {"id": f"R1-{index}", "fam": "R1", "truth": ["B"], "q": "x"}
+        for index in range(3)
+    ]
+    qfile.write_text(json.dumps(questions), encoding="utf-8")
+    (tmp_path / "m-A-0.txt").write_text(
+        json.dumps({"R1-0": "A", "R1-1": "?", "R1-2": "B"}), encoding="utf-8"
+    )
+    (tmp_path / "m-B-0.txt").write_text(
+        json.dumps({"R1-0": "B", "R1-1": "B", "R1-2": "B"}), encoding="utf-8"
+    )
+
+    monkeypatch.setattr(e, "QFILE", qfile)
+    monkeypatch.setattr(e, "RAW", tmp_path)
+    monkeypatch.setattr(e, "HERE", tmp_path)
+    monkeypatch.setattr(e, "MODELS", {"m": None})
+    monkeypatch.setattr(e, "BATCH", 25)
+
+    result = e.score()
+
+    assert result["models"]["m"]["R1"]["named_wrong_A"] == 1
+    assert result["models"]["m"]["R1"]["named_wrong_B"] == 0
