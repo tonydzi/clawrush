@@ -11,7 +11,7 @@
 
 **What this proves:** in 2023 the name in their emails was not the same character string as my passport. **What it does NOT prove:** that this caused the ban. That is our working hypothesis; without LinkedIn's internal logs it cannot be confirmed, and every letter we send says so.
 
-**Lesson for you:** if you ever put generator "fancy font" text, a nickname instead of your legal name, or emoji in your name field, that is suspect number one. Restore your name exactly as on your ID, in plain letters, and say so in your request.
+**Lesson for you:** if you ever put generator "fancy font" text, a nickname instead of your legal name, or emoji in your name field, that is my leading hypothesis, not a proven cause. Restore your name exactly as on your ID, in plain letters, and say so in your request.
 
 ## What NOT to do
 
@@ -23,10 +23,10 @@
 
 ## What to do: 6 steps
 
-1. **Save your network first.** No account needed: search your drives and mail for old `Basic_LinkedInDataExport_*.zip` and `Connections.csv`. We merged two old exports (44,142 rows) and after de-duplication got about 32k unique contacts. Only 2% have emails, but names, companies and roles survived.
+1. **Save your network first.** No account needed: search your drives and mail for old `Basic_LinkedInDataExport_*.zip` and `Connections.csv`. We merged two old exports (44,142 rows) and after de-duplication got about 32k records (duplicates removed by matching first and last name, a rough method). Only 2% have emails, but names, companies and roles survived.
 2. **Read your mail like an investigator.** Collect every LinkedIn email: ticket numbers, exact wording, dates, how your name is spelled. Separate facts from guesses.
 3. **Ask for a human, not for an unban.** Not "unban me, I did nothing wrong", but "please have a human check my stored name record against my passport".
-4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, and human review where the decision was solely automated, which depends on your case; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
+4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, and human review where the decision was solely automated and falls under the Art. 22(2)(a) or (c) exceptions, e.g. contract; whether that applies depends on your case; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a platform decision the body accepts; whether our Nov 29 refusal qualifies is not confirmed. A DSA Art. 53 complaint is not a prerequisite, file it in parallel). The DPC gave us a reference the next day; that is intake, not an investigation.
 5. **US residents: go to legal, not support.** Pre-litigation notice to LinkedIn's legal address, a CCPA data-correction request (California residents only), free mediation via the Santa Clara County DA, then BBB after your deadline. Pick your main jurisdiction by where you live, and avoid filing EU and US web forms on the same day.
 6. **Paid lever last.** Public sources report German court rulings ordering LinkedIn to restore accounts; we have not verified them ourselves, so we asked the lawyers who handled them. We asked four firms for fixed quotes (one declined) and pay only if the free routes fail by our deadline.
 
