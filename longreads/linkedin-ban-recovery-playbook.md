@@ -1,3 +1,4 @@
+
 # LinkedIn banned me "permanently". Here is how I am fighting to get it back, step by step
 
 **TL;DR:** In August 2023 LinkedIn restricted my profile: ~30,000 connections, four years of paid Sales Navigator. Three appeals, three rejections, one of them within minutes. Three years later I came back and changed the approach: instead of pressing "appeal" again, we took the case to humans and regulators. The account is **not restored yet**, honestly. Two Irish regulators have acknowledged my complaints with reference numbers, Portugal has not confirmed intake, and no step below has restored an account yet, mine included. This is not a magic cure, it is an honest log of what I am trying and why. Sharing all of it so you do not lose three years like I did.
@@ -26,16 +27,16 @@
 2. **Read your mail like an investigator.** Collect every LinkedIn email: ticket numbers, exact wording, dates, how your name is spelled. Separate facts from guesses.
 3. **Ask for a human, not for an unban.** Not "unban me, I did nothing wrong", but "please have a human check my stored name record against my passport".
 4. **EU residents: use the law.** LinkedIn's DPO form (TSO-DPO) under GDPR Art. 15, 16 and 22(3) (access, rectification, and human review where the decision was solely automated, which depends on your case; one-month deadline, extendable). A complaint to the Irish DPC (LinkedIn in the EU = LinkedIn Ireland). A DSA Art. 53 complaint to your national Digital Services Coordinator. Then out-of-court dispute settlement under DSA Art. 21 at a certified body such as User Rights (Berlin) or ADROIT (Malta); Appeals Centre Europe does not cover LinkedIn (free or nominal for users, non-binding, needs a recent decision). The DPC gave us a reference the next day; that is intake, not an investigation.
-5. **US residents: go to legal, not support.** Pre-litigation notice to LinkedIn's legal address, a CCPA data-correction request, free mediation via the Santa Clara County DA, then BBB after your deadline. Pick your main jurisdiction by where you live, and avoid filing EU and US web forms on the same day.
+5. **US residents: go to legal, not support.** Pre-litigation notice to LinkedIn's legal address, a CCPA data-correction request (California residents only), free mediation via the Santa Clara County DA, then BBB after your deadline. Pick your main jurisdiction by where you live, and avoid filing EU and US web forms on the same day.
 6. **Paid lever last.** Public sources report German court rulings ordering LinkedIn to restore accounts; we have not verified them ourselves, so we asked the lawyers who handled them. We asked four firms for fixed quotes (one declined) and pay only if the free routes fail by our deadline.
 
-## Where we are (snapshot of 2026-11-29; account still locked on 2026-12-01)
+## Where we are (snapshot of 2026-11-29; on 2026-12-17 the account is still not restored and there are no new decisions)
 
 | Door | Status |
 |---|---|
-| Irish DPC (GDPR complaint) | complaint acknowledged, reference assigned |
+| Irish DPC (GDPR complaint) | reference assigned (intake of the complaint, not the start of an investigation) |
 | DSA via Portugal and Ireland | Ireland replied with a reference, waiting for Portugal's intake |
-| LinkedIn Legal, CEO in copy | on Nov 29 a human manager in Executive Escalations opened a new case and sent a template refusal. A refusal, but a fresh one: it opens the DSA dispute-settlement door, which old 2023 decisions no longer qualify for |
+| LinkedIn Legal, CEO in copy | on Nov 29 a human manager in Executive Escalations opened a new case and sent a template refusal. A refusal, but a fresh one. Hypothesis: it may qualify for DSA out-of-court settlement, which old 2023 decisions do not. Not verified: the settlement body (User Rights) has not yet confirmed that this refusal is eligible |
 | Microsoft compliance | auto-reply only |
 | Santa Clara County DA | sent |
 | 4 law firms | one declined, three pending |
