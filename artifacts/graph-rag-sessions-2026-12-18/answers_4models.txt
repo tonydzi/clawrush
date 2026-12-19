@@ -1,0 +1,18 @@
+# Share of correct answers, 4 complete models (GLM excluded), last verdict per (model, arm, question)
+arm   n    fact   multihop structural all    dont_know
+A      800 0.486  0.100    0.050      0.220  0.532
+B      800 0.450  0.204    0.067      0.249  0.519
+D      792 0.464  0.154    0.151      0.263  0.400
+G      800 0.446  0.207    0.083      0.254  0.520
+A12    792 0.504  0.136    0.154      0.271  0.383
+H12    800 0.518  0.200    0.154      0.297  0.345
+
+# Per model, all groups
+gemini A=0.220 A12=0.245 H12=0.295
+agy A=0.205 A12=0.265 H12=0.290
+cursor:grok-4.7-medium A=0.215 A12=0.271 H12=0.305
+cursor:composer-2.5 A=0.240 A12=0.305 H12=0.300
+
+# Retrieval AllHops@12 on the same 200-question answer sample
+fact n=70 A12=0.729 H12=0.757 diff=+0.029
+multihop n=70 A12=0.329 H12=0.543 diff=+0.214
