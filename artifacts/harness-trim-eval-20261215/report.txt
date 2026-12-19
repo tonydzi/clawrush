@@ -1,0 +1,8 @@
+model | arm A (костыли): n ok chars ref | arm B (цель): n ok chars | A-only-right/B-only-right p
+glm53-high | A n=250 ok=1.000 ch=1686 ref=0 | B n=250 ok=0.992 ch=365 | pairs=250 Aonly/Bonly=2/0 p=0.500
+gpt56terra-med | A n=1000 ok=0.999 ch=136 ref=0 | B n=1000 ok=0.989 ch=50 | pairs=1000 Aonly/Bonly=11/1 p=0.006
+gpt61sol-med | A n=1000 ok=0.998 ch=249 ref=0 | B n=1000 ok=1.000 ch=34 | pairs=1000 Aonly/Bonly=0/2 p=0.500
+gpt62sol-med | A n=1000 ok=0.999 ch=268 ref=0 | B n=1000 ok=1.000 ch=35 | pairs=1000 Aonly/Bonly=0/1 p=1.000
+haiku55-low | C n=1000 ok=1.000 ch=1649 ref=0 | B n=1000 ok=1.000 ch=502 | pairs=1000 Conly/Bonly=0/0 p=1.000
+opus55-med | C n=500 ok=1.000 ch=1622 ref=0 | B n=500 ok=1.000 ch=706 | pairs=500 Conly/Bonly=0/0 p=1.000
+sonnet55-med | C n=1000 ok=0.998 ch=1246 ref=0 | B n=1000 ok=0.995 ch=389 | pairs=1000 Conly/Bonly=5/2 p=0.453
