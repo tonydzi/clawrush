@@ -88,7 +88,7 @@ One concrete miss is worth fixing on our side. The query `Channels-Registry` did
 - Query embedding cost, model storage and incremental index updates were not measured.
 - Russian inflection was not tested, only stopwords.
 - The Ollama version on the build host was not recorded.
-- Readers cannot audit target choice or paraphrase quality: the notes, the target paths and 20 of the 30 main-set question texts are private. The 15 Russian question texts are in `results_ru.md`. The public ranks allow checking the arithmetic only.
+- Readers cannot audit target choice or paraphrase quality: the notes, the target paths and 19 of the 30 main-set question texts are private. The 15 Russian question texts are in `results_ru.md`, and one exact-name query, `Channels-Registry`, is quoted above. The public ranks allow checking the arithmetic only.
 
 These numbers describe one corpus and one author's questions. Independent questions on another Russian vault would show whether the pattern holds elsewhere.
 
