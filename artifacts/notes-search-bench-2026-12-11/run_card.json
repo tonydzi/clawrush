@@ -61,6 +61,19 @@
   "degraded": 0,
   "dropped": 0
  },
- "hybrid_dispatch": "vault_search.py default; every query had 2 or more search terms; no fallback warnings seen on the run day",
- "build_includes_model_loading": true
+ "hybrid_dispatch": "vault_search.py default; every query had 2 or more search terms; no fallback warnings seen on the run day; per-query execution mode not recorded",
+ "build_includes_model_loading": true,
+ "embed_settings": {
+  "max_chunks_per_note": 8,
+  "chunk_chars": 1200,
+  "notes_over_cap": "not counted"
+ },
+ "corpus_contacts_note": "1000 contact cards; distractors except one target (question A10)",
+ "paired_semantic_vs_lexical": {
+  "top6_gained": 10,
+  "top6_lost": 0,
+  "top1_gained": 7,
+  "top1_lost": 2
+ },
+ "ollama_version_build_host": "not recorded"
 }
