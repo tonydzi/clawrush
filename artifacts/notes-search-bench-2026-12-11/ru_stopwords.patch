@@ -1,0 +1,21 @@
+--- osb/integrations/obsidian-mcp-server/vault_ops.py	2026-12-11 17:44:10
++++ osb_ru/integrations/obsidian-mcp-server/vault_ops.py	2026-12-11 18:00:18
+@@ -69,6 +69,18 @@
+     "what when where who whom which why how whose will would can could should may might "
+     "i you he she we they me him her us them my your his our about into over under than "
+     "then so if not no yes all any some more most other into out up down off again".split()
++) | frozenset(
++    # LOCAL EXPERIMENT (bench copy only, not upstream): Russian function words.
++    # Words of 1-2 letters are already dropped by the len > 2 rule.
++    "что как это для или при его она они оно если когда чтобы чтоб который которая "
++    "которое которые которых потому только уже ещё еще все всё всех всего там тут так "
++    "был была было были есть нет под над про без где кто чем тем том тот эта эти этот "
++    "этого этой этих того тоже также даже вот раз сам сама само сами себя мой моя мои "
++    "моих наш наша наши ваш них ним ему нас вас вам нам мне меня тебя тебе ней неё нее "
++    "может можно надо нужно очень более менее после перед между через хотя пока либо "
++    "ведь лишь один одна одну одно чего будет будут быть какой какая какие такой такая "
++    "такие вместо свой своя свои своё свое хоть лишь почему зачем куда тогда потом "
++    "здесь сейчас теперь опять снова".split()
+ )
+ 
+ # CJK ideographs and kana/hangul are all Python `\w`, so `\W+` never splits a

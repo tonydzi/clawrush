@@ -1,0 +1,66 @@
+{
+ "measured": "2026-12-11",
+ "published": "2026-12-21",
+ "project_commit": "0707843",
+ "corpus_notes": 2592,
+ "corpus_tasks": 1259,
+ "corpus_system": 333,
+ "corpus_contacts": 1000,
+ "corpus_before_cut": 5109,
+ "question_sets": {
+  "main": {
+   "n": 30,
+   "exact_name": 10,
+   "russian_paraphrase": 10,
+   "mixed_ru_en": 10,
+   "written": "2026-12-11, before the first run of any engine"
+  },
+  "russian_headings": {
+   "n": 5,
+   "written": "2026-12-11, after the lexical run of the main set, before any run on these five"
+  }
+ },
+ "russian_view": "5 russian_headings + the 10 russian_paraphrase questions of the main set = 15",
+ "russian_stopwords_added": 133,
+ "index_build_seconds_real": 5105.94,
+ "index_build_seconds_rounded": 5106,
+ "index_bytes": 81860743,
+ "index_mb_rounded": 81.9,
+ "index_build_host": "Intel Xeon W-3245, 32 threads, Ollama on CPU, bge-m3",
+ "query_host": "Intel Core i9-9980HK laptop; query embedding via ssh tunnel to the build host",
+ "laptop_single_chunk_seconds_under_load": [
+  41.39,
+  29.7,
+  32.47
+ ],
+ "laptop_single_chunk_seconds_rounded": "30 to 41",
+ "our_search": {
+  "as_deployed": "whole vault, 33487 files in its index, prints 12 files",
+  "filtered": "the 60 reranked files from the whole vault, paths outside the 2592-note copy dropped, the rest renumbered",
+  "index_files_total": 33487,
+  "copy_files_in_its_index": 1345,
+  "copy_files_total": 2592,
+  "gold_files_in_its_index": 29,
+  "gold_files_total": 30,
+  "gold_file_missing_from_its_index": "the one contact card (question A10)",
+  "controlled_comparison": false
+ },
+ "nobody_top6": [
+  "B03",
+  "B08"
+ ],
+ "corpus_selection": {
+  "system_notes": "all 333",
+  "task_cards": "every 3rd by sorted file name -> 1259",
+  "contact_cards": "every 47th by sorted file name, capped at 1000",
+  "cut_made": "before the questions were written"
+ },
+ "semantic_index_coverage": {
+  "indexed": 2592,
+  "excluded": 0,
+  "degraded": 0,
+  "dropped": 0
+ },
+ "hybrid_dispatch": "vault_search.py default; every query had 2 or more search terms; no fallback warnings seen on the run day",
+ "build_includes_model_loading": true
+}

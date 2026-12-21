@@ -1,0 +1,2233 @@
+{
+ "questions": 30,
+ "engines": {
+  "osb_lexical": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 16,
+     "top6": 18,
+     "mentioned": 18
+    },
+    "exact": {
+     "n": 10,
+     "top1": 10,
+     "top6": 10,
+     "mentioned": 10
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 0,
+     "top6": 1,
+     "mentioned": 2
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 6,
+     "top6": 7,
+     "mentioned": 6
+    },
+    "sec_median": 3.41,
+    "sec_min": 2.25,
+    "sec_max": 5.98,
+    "nonzero_rc": 0,
+    "load_start": [
+     9.3330078125,
+     22.32275390625,
+     19.15478515625
+    ],
+    "load_end": [
+     12.6689453125,
+     20.0546875,
+     18.6484375
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.24,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.25,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.33,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.32,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.46,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.53,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.62,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.39,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.44,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": 1,
+     "n": 1,
+     "mentioned": true,
+     "sec": 2.32,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.73,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 4.08,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 4.54,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 4.9,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.37,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.98,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.95,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.56,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.94,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 4.72,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.58,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.38,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.44,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.24,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.56,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.93,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.68,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.0,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 6,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.91,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.74,
+     "rc": 0
+    }
+   ]
+  },
+  "osb_lexical_ru": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 17,
+     "top6": 20,
+     "mentioned": 19
+    },
+    "exact": {
+     "n": 10,
+     "top1": 10,
+     "top6": 10,
+     "mentioned": 10
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 1,
+     "top6": 3,
+     "mentioned": 3
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 6,
+     "top6": 7,
+     "mentioned": 6
+    },
+    "sec_median": 2.7,
+    "sec_min": 2.24,
+    "sec_max": 3.52,
+    "nonzero_rc": 0,
+    "load_start": [
+     7.3896484375,
+     10.88037109375,
+     14.56298828125
+    ],
+    "load_end": [
+     8.72021484375,
+     10.66552734375,
+     14.140625
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.42,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.56,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.65,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.33,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.0,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.94,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.72,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.54,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.84,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": 1,
+     "n": 1,
+     "mentioned": true,
+     "sec": 2.82,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.68,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.89,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.92,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.52,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": 6,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.48,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.28,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.15,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.28,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.07,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.13,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.65,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.56,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.45,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.58,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.62,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.33,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.44,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.24,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 6,
+     "n": 6,
+     "mentioned": true,
+     "sec": 2.25,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 2.28,
+     "rc": 0
+    }
+   ]
+  },
+  "osb_semantic": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 21,
+     "top6": 28,
+     "mentioned": 28
+    },
+    "exact": {
+     "n": 10,
+     "top1": 9,
+     "top6": 10,
+     "mentioned": 10
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 4,
+     "top6": 8,
+     "mentioned": 8
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 8,
+     "top6": 10,
+     "mentioned": 10
+    },
+    "sec_median": 3.78,
+    "sec_min": 3.31,
+    "sec_max": 5.43,
+    "nonzero_rc": 0,
+    "load_start": [
+     7.9345703125,
+     6.8095703125,
+     6.15478515625
+    ],
+    "load_end": [
+     6.31201171875,
+     7.3505859375,
+     6.52294921875
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.55,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.59,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.19,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.43,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.28,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.78,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.3,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.03,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.92,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.37,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": 4,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.55,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.21,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.5,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.31,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.44,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.87,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.26,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 3.77,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.49,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.7,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.31,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.32,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 4.08,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.47,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.66,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.37,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.79,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.6,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.43,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 3.68,
+     "rc": 0
+    }
+   ]
+  },
+  "osb_hybrid": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 20,
+     "top6": 28,
+     "mentioned": 27
+    },
+    "exact": {
+     "n": 10,
+     "top1": 9,
+     "top6": 10,
+     "mentioned": 10
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 4,
+     "top6": 8,
+     "mentioned": 8
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 7,
+     "top6": 10,
+     "mentioned": 9
+    },
+    "sec_median": 5.29,
+    "sec_min": 5.0,
+    "sec_max": 6.53,
+    "nonzero_rc": 0,
+    "load_start": [
+     6.3359375,
+     7.29345703125,
+     6.52099609375
+    ],
+    "load_end": [
+     4.3193359375,
+     6.1875,
+     6.20556640625
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 6.53,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.03,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.29,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.0,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.22,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.11,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.73,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.39,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.87,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.07,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": 5,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.27,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.09,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.24,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.67,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.37,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.47,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 6.11,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.64,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.34,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 6.33,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.28,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.2,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.17,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": 3,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.29,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.39,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.14,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.3,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": false,
+     "sec": 5.14,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.26,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 5.1,
+     "rc": 0
+    }
+   ]
+  },
+  "brain_ask": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 11,
+     "top6": 17,
+     "mentioned": 21
+    },
+    "exact": {
+     "n": 10,
+     "top1": 4,
+     "top6": 6,
+     "mentioned": 9
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 2,
+     "top6": 4,
+     "mentioned": 5
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 5,
+     "top6": 7,
+     "mentioned": 7
+    },
+    "gold_in_index_only": {
+     "n": 29,
+     "top1": 11,
+     "top6": 17,
+     "mentioned": 21
+    },
+    "sec_median": 48.48,
+    "sec_min": 34.95,
+    "sec_max": 121.31,
+    "nonzero_rc": 0,
+    "load_start": [
+     11.974609375,
+     19.7880859375,
+     18.5625
+    ],
+    "load_end": [
+     11.27783203125,
+     6.9833984375,
+     8.009765625
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": null,
+     "n": 12,
+     "mentioned": true,
+     "sec": 50.0,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 47.21,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 7,
+     "n": 12,
+     "mentioned": true,
+     "sec": 36.03,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 7,
+     "n": 12,
+     "mentioned": true,
+     "sec": 37.39,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 44.99,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 47.63,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 4,
+     "n": 12,
+     "mentioned": true,
+     "sec": 38.25,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 6,
+     "n": 12,
+     "mentioned": true,
+     "sec": 36.61,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 49.05,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 49.6,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 44.2,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 53.78,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 47.88,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": 8,
+     "n": 12,
+     "mentioned": true,
+     "sec": 42.28,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": 2,
+     "n": 12,
+     "mentioned": true,
+     "sec": 53.51,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 81.71,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 12,
+     "mentioned": true,
+     "sec": 121.31,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 34.95,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 120.95,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 121.18,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 36.38,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 58.19,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 65.32,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 46.73,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 54.39,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 5,
+     "n": 12,
+     "mentioned": true,
+     "sec": 47.92,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 3,
+     "n": 12,
+     "mentioned": true,
+     "sec": 41.33,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 63.39,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 65.75,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 12,
+     "mentioned": true,
+     "sec": 57.23,
+     "rc": 0
+    }
+   ]
+  },
+  "brain_ask_same_pile": {
+   "summary": {
+    "all": {
+     "n": 30,
+     "top1": 14,
+     "top6": 21,
+     "mentioned": 23
+    },
+    "exact": {
+     "n": 10,
+     "top1": 5,
+     "top6": 8,
+     "mentioned": 9
+    },
+    "paraphrase": {
+     "n": 10,
+     "top1": 2,
+     "top6": 5,
+     "mentioned": 6
+    },
+    "mixed": {
+     "n": 10,
+     "top1": 7,
+     "top6": 8,
+     "mentioned": 8
+    },
+    "gold_in_index_only": {
+     "n": 29,
+     "top1": 14,
+     "top6": 21,
+     "mentioned": 23
+    },
+    "sec_median": 34.57,
+    "sec_min": 29.82,
+    "sec_max": 121.22,
+    "nonzero_rc": 0,
+    "load_start": [
+     3.62451171875,
+     5.740234375,
+     6.03759765625
+    ],
+    "load_end": [
+     2.7861328125,
+     3.77099609375,
+     4.28173828125
+    ]
+   },
+   "rows": [
+    {
+     "id": "A01",
+     "cat": "exact",
+     "rank": null,
+     "n": 10,
+     "mentioned": true,
+     "sec": 33.77,
+     "rc": 0
+    },
+    {
+     "id": "A02",
+     "cat": "exact",
+     "rank": 1,
+     "n": 26,
+     "mentioned": true,
+     "sec": 31.17,
+     "rc": 0
+    },
+    {
+     "id": "A03",
+     "cat": "exact",
+     "rank": 4,
+     "n": 23,
+     "mentioned": true,
+     "sec": 31.35,
+     "rc": 0
+    },
+    {
+     "id": "A04",
+     "cat": "exact",
+     "rank": 2,
+     "n": 6,
+     "mentioned": true,
+     "sec": 31.71,
+     "rc": 0
+    },
+    {
+     "id": "A05",
+     "cat": "exact",
+     "rank": 1,
+     "n": 9,
+     "mentioned": true,
+     "sec": 31.66,
+     "rc": 0
+    },
+    {
+     "id": "A06",
+     "cat": "exact",
+     "rank": 1,
+     "n": 7,
+     "mentioned": true,
+     "sec": 31.23,
+     "rc": 0
+    },
+    {
+     "id": "A07",
+     "cat": "exact",
+     "rank": 1,
+     "n": 7,
+     "mentioned": true,
+     "sec": 31.19,
+     "rc": 0
+    },
+    {
+     "id": "A08",
+     "cat": "exact",
+     "rank": 2,
+     "n": 8,
+     "mentioned": true,
+     "sec": 29.82,
+     "rc": 0
+    },
+    {
+     "id": "A09",
+     "cat": "exact",
+     "rank": 1,
+     "n": 26,
+     "mentioned": true,
+     "sec": 31.08,
+     "rc": 0
+    },
+    {
+     "id": "A10",
+     "cat": "exact",
+     "rank": null,
+     "n": 2,
+     "mentioned": false,
+     "sec": 32.54,
+     "rc": 0
+    },
+    {
+     "id": "B01",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 11,
+     "mentioned": false,
+     "sec": 39.55,
+     "rc": 0
+    },
+    {
+     "id": "B02",
+     "cat": "paraphrase",
+     "rank": 9,
+     "n": 13,
+     "mentioned": true,
+     "sec": 38.35,
+     "rc": 0
+    },
+    {
+     "id": "B03",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 121.01,
+     "rc": 0
+    },
+    {
+     "id": "B04",
+     "cat": "paraphrase",
+     "rank": 3,
+     "n": 9,
+     "mentioned": true,
+     "sec": 32.99,
+     "rc": 0
+    },
+    {
+     "id": "B05",
+     "cat": "paraphrase",
+     "rank": 2,
+     "n": 15,
+     "mentioned": true,
+     "sec": 121.09,
+     "rc": 0
+    },
+    {
+     "id": "B06",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 12,
+     "mentioned": false,
+     "sec": 34.66,
+     "rc": 0
+    },
+    {
+     "id": "B07",
+     "cat": "paraphrase",
+     "rank": 2,
+     "n": 7,
+     "mentioned": true,
+     "sec": 121.16,
+     "rc": 0
+    },
+    {
+     "id": "B08",
+     "cat": "paraphrase",
+     "rank": null,
+     "n": 13,
+     "mentioned": false,
+     "sec": 93.3,
+     "rc": 0
+    },
+    {
+     "id": "B09",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 19,
+     "mentioned": true,
+     "sec": 63.77,
+     "rc": 0
+    },
+    {
+     "id": "B10",
+     "cat": "paraphrase",
+     "rank": 1,
+     "n": 22,
+     "mentioned": true,
+     "sec": 121.22,
+     "rc": 0
+    },
+    {
+     "id": "C01",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 6,
+     "mentioned": true,
+     "sec": 34.48,
+     "rc": 0
+    },
+    {
+     "id": "C02",
+     "cat": "mixed",
+     "rank": null,
+     "n": 1,
+     "mentioned": false,
+     "sec": 33.0,
+     "rc": 0
+    },
+    {
+     "id": "C03",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 4,
+     "mentioned": true,
+     "sec": 42.26,
+     "rc": 0
+    },
+    {
+     "id": "C04",
+     "cat": "mixed",
+     "rank": null,
+     "n": 0,
+     "mentioned": false,
+     "sec": 43.17,
+     "rc": 0
+    },
+    {
+     "id": "C05",
+     "cat": "mixed",
+     "rank": 3,
+     "n": 5,
+     "mentioned": true,
+     "sec": 33.17,
+     "rc": 0
+    },
+    {
+     "id": "C06",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 3,
+     "mentioned": true,
+     "sec": 45.94,
+     "rc": 0
+    },
+    {
+     "id": "C07",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 14,
+     "mentioned": true,
+     "sec": 36.19,
+     "rc": 0
+    },
+    {
+     "id": "C08",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 14,
+     "mentioned": true,
+     "sec": 50.46,
+     "rc": 0
+    },
+    {
+     "id": "C09",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 10,
+     "mentioned": true,
+     "sec": 44.35,
+     "rc": 0
+    },
+    {
+     "id": "C10",
+     "cat": "mixed",
+     "rank": 1,
+     "n": 7,
+     "mentioned": true,
+     "sec": 31.88,
+     "rc": 0
+    }
+   ]
+  }
+ },
+ "per_question": [
+  {
+   "id": "A01",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": null,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "A02",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "A03",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 7,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 4
+  },
+  {
+   "id": "A04",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 2,
+   "osb_hybrid": 2,
+   "brain_ask": 7,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 2
+  },
+  {
+   "id": "A05",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "A06",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "A07",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 4,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "A08",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 6,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 2
+  },
+  {
+   "id": "A09",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "A10",
+   "cat": "exact",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "B01",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 4,
+   "osb_hybrid": 5,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "B02",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 3,
+   "osb_hybrid": 3,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": 9
+  },
+  {
+   "id": "B03",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": null,
+   "osb_hybrid": null,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "B04",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 8,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 3
+  },
+  {
+   "id": "B05",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": 6,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 2,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 2
+  },
+  {
+   "id": "B06",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "B07",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 3,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 2
+  },
+  {
+   "id": "B08",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": null,
+   "osb_hybrid": null,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "B09",
+   "cat": "paraphrase",
+   "osb_lexical": 3,
+   "osb_lexical_ru": 3,
+   "osb_semantic": 3,
+   "osb_hybrid": 3,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "B10",
+   "cat": "paraphrase",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 3,
+   "osb_hybrid": 3,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C01",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C02",
+   "cat": "mixed",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 1,
+   "osb_hybrid": 2,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "C03",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C04",
+   "cat": "mixed",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 2,
+   "osb_hybrid": 3,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": null
+  },
+  {
+   "id": "C05",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": null,
+   "brain_ask_mentioned": false,
+   "brain_ask_same_pile": 3
+  },
+  {
+   "id": "C06",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 5,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C07",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 2,
+   "osb_hybrid": 2,
+   "brain_ask": 3,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C08",
+   "cat": "mixed",
+   "osb_lexical": 1,
+   "osb_lexical_ru": 1,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C09",
+   "cat": "mixed",
+   "osb_lexical": 6,
+   "osb_lexical_ru": 6,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  },
+  {
+   "id": "C10",
+   "cat": "mixed",
+   "osb_lexical": null,
+   "osb_lexical_ru": null,
+   "osb_semantic": 1,
+   "osb_hybrid": 1,
+   "brain_ask": 1,
+   "brain_ask_mentioned": true,
+   "brain_ask_same_pile": 1
+  }
+ ]
+}
