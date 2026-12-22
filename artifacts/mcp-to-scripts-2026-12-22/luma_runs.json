@@ -1,0 +1,339 @@
+{
+ "routine": "luma-to-calendar",
+ "schedule": "one run a day",
+ "rework_day": "2026-11-17",
+ "fields": {
+  "day": "UTC day of the run",
+  "in": "input tokens: fresh + cache read + cache write",
+  "write": "cache write tokens",
+  "out": "output tokens",
+  "mcp": "MCP tool calls",
+  "turns": "model responses (0 = failed before the first response)"
+ },
+ "rows": [
+  {
+   "day": "2026-11-10",
+   "in": 2507005,
+   "write": 135689,
+   "out": 4767,
+   "mcp": 10,
+   "turns": 14,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-11",
+   "in": 2484837,
+   "write": 138614,
+   "out": 7549,
+   "mcp": 23,
+   "turns": 14,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-12",
+   "in": 2032719,
+   "write": 144051,
+   "out": 6141,
+   "mcp": 12,
+   "turns": 11,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-13",
+   "in": 1278693,
+   "write": 142323,
+   "out": 3470,
+   "mcp": 12,
+   "turns": 7,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-14",
+   "in": 2606226,
+   "write": 184734,
+   "out": 5025,
+   "mcp": 12,
+   "turns": 12,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-15",
+   "in": 1460159,
+   "write": 141732,
+   "out": 2596,
+   "mcp": 5,
+   "turns": 8,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-16",
+   "in": 2015639,
+   "write": 122388,
+   "out": 4521,
+   "mcp": 9,
+   "turns": 12,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-17",
+   "in": 1045863,
+   "write": 126963,
+   "out": 2221,
+   "mcp": 5,
+   "turns": 6,
+   "phase": "before"
+  },
+  {
+   "day": "2026-11-18",
+   "in": 1770002,
+   "write": 92662,
+   "out": 5629,
+   "mcp": 9,
+   "turns": 13,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-19",
+   "in": 275552,
+   "write": 86561,
+   "out": 241,
+   "mcp": 0,
+   "turns": 2,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-20",
+   "in": 698697,
+   "write": 110862,
+   "out": 1615,
+   "mcp": 3,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-21",
+   "in": 874294,
+   "write": 109305,
+   "out": 2403,
+   "mcp": 4,
+   "turns": 6,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-22",
+   "in": 697179,
+   "write": 105216,
+   "out": 1261,
+   "mcp": 2,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-23",
+   "in": 691565,
+   "write": 102177,
+   "out": 1264,
+   "mcp": 2,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-24",
+   "in": 678088,
+   "write": 103357,
+   "out": 1324,
+   "mcp": 2,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-25",
+   "in": 832282,
+   "write": 103901,
+   "out": 1402,
+   "mcp": 2,
+   "turns": 6,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-26",
+   "in": 801764,
+   "write": 88144,
+   "out": 1801,
+   "mcp": 3,
+   "turns": 6,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-27",
+   "in": 264121,
+   "write": 84265,
+   "out": 399,
+   "mcp": 0,
+   "turns": 2,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-28",
+   "in": 216328,
+   "write": 61441,
+   "out": 205,
+   "mcp": 0,
+   "turns": 2,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-29",
+   "in": 901767,
+   "write": 67628,
+   "out": 2123,
+   "mcp": 3,
+   "turns": 8,
+   "phase": "after"
+  },
+  {
+   "day": "2026-11-30",
+   "in": 215953,
+   "write": 60985,
+   "out": 211,
+   "mcp": 0,
+   "turns": 2,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-01",
+   "in": 0,
+   "write": 0,
+   "out": 0,
+   "mcp": 0,
+   "turns": 0,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-02",
+   "in": 0,
+   "write": 0,
+   "out": 0,
+   "mcp": 0,
+   "turns": 0,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-03",
+   "in": 0,
+   "write": 0,
+   "out": 0,
+   "mcp": 0,
+   "turns": 0,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-04",
+   "in": 0,
+   "write": 0,
+   "out": 0,
+   "mcp": 0,
+   "turns": 0,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-05",
+   "in": 547856,
+   "write": 64912,
+   "out": 1210,
+   "mcp": 1,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-09",
+   "in": 1433561,
+   "write": 79581,
+   "out": 3598,
+   "mcp": 6,
+   "turns": 12,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-10",
+   "in": 602619,
+   "write": 70748,
+   "out": 922,
+   "mcp": 2,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-15",
+   "in": 424424,
+   "write": 63845,
+   "out": 800,
+   "mcp": 0,
+   "turns": 4,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-16",
+   "in": 858932,
+   "write": 66908,
+   "out": 1727,
+   "mcp": 2,
+   "turns": 8,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-17",
+   "in": 855412,
+   "write": 65045,
+   "out": 1937,
+   "mcp": 3,
+   "turns": 8,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-18",
+   "in": 737417,
+   "write": 64377,
+   "out": 1547,
+   "mcp": 1,
+   "turns": 7,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-19",
+   "in": 539783,
+   "write": 66404,
+   "out": 1192,
+   "mcp": 1,
+   "turns": 5,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-20",
+   "in": 430168,
+   "write": 65582,
+   "out": 1125,
+   "mcp": 1,
+   "turns": 4,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-21",
+   "in": 213513,
+   "write": 65052,
+   "out": 180,
+   "mcp": 0,
+   "turns": 2,
+   "phase": "after"
+  },
+  {
+   "day": "2026-12-22",
+   "in": 693711,
+   "write": 85682,
+   "out": 1712,
+   "mcp": 4,
+   "turns": 6,
+   "phase": "after"
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "measured": "2026-12-22",
+ "tool": "tools/mcp_census3.py",
+ "windows": {
+  "before": [
+   "2026-10-13",
+   "2026-11-17"
+  ],
+  "after": [
+   "2026-11-18",
+   "2026-12-22"
+  ]
+ },
+ "session_files_scanned": 90300,
+ "machines": 6,
+ "prices_usd_per_mtok": {
+  "model": "Claude Sonnet 5.5",
+  "input": 2.0,
+  "cache_write_5m": 2.5,
+  "cache_read": 0.1,
+  "output": 10.0,
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "read_on": "2026-12-22"
+ },
+ "routines": {
+  "luma-to-calendar": {
+   "before": {
+    "runs": 281,
+    "mcp_calls": 2141,
+    "bash_calls": 598,
+    "model_turns": 1768,
+    "input_fresh": 3668,
+    "input_cache_read": 270353821,
+    "input_cache_write": 36791617,
+    "output": 805829,
+    "first_day": "2026-10-13",
+    "last_day": "2026-11-17"
+   },
+   "after": {
+    "runs": 28,
+    "mcp_calls": 51,
+    "bash_calls": 55,
+    "model_turns": 137,
+    "input_fresh": 268,
+    "input_cache_read": 14320080,
+    "input_cache_write": 1934640,
+    "output": 35828,
+    "first_day": "2026-11-18",
+    "last_day": "2026-12-22"
+   }
+  },
+  "devday-london-watcher": {
+   "before": {
+    "runs": 33,
+    "mcp_calls": 198,
+    "bash_calls": 0,
+    "model_turns": 168,
+    "input_fresh": 330,
+    "input_cache_read": 18686688,
+    "input_cache_write": 2870743,
+    "output": 38636,
+    "first_day": "2026-10-13",
+    "last_day": "2026-11-17"
+   },
+   "after": {
+    "runs": 43,
+    "mcp_calls": 1,
+    "bash_calls": 30,
+    "model_turns": 74,
+    "input_fresh": 118,
+    "input_cache_read": 5161305,
+    "input_cache_write": 2588882,
+    "output": 8460,
+    "first_day": "2026-11-18",
+    "last_day": "2026-12-22"
+   }
+  },
+  "advisor-outreach": {
+   "before": {
+    "runs": 7,
+    "mcp_calls": 27,
+    "bash_calls": 34,
+    "model_turns": 61,
+    "input_fresh": 122,
+    "input_cache_read": 7296445,
+    "input_cache_write": 858307,
+    "output": 29165,
+    "first_day": "2026-10-13",
+    "last_day": "2026-10-25"
+   },
+   "after": {
+    "runs": 0
+   }
+  },
+  "conference-talk-watcher": {
+   "before": {
+    "runs": 0
+   },
+   "after": {
+    "runs": 0
+   }
+  }
+ },
+ "mcp_by_server_class": {
+  "before": {
+   "other": {
+    "calls": 24380,
+    "turn_input": 5576837108
+   },
+   "all": {
+    "calls": 47993,
+    "turn_input": 10587981888
+   },
+   "browser": {
+    "calls": 20079,
+    "turn_input": 4408076634
+   },
+   "telegram_routines": {
+    "calls": 828,
+    "turn_input": 107274663
+   },
+   "telegram_live_sessions": {
+    "calls": 2706,
+    "turn_input": 495793483,
+    "chained_calls": 1074
+   }
+  },
+  "after": {
+   "other": {
+    "calls": 21084,
+    "turn_input": 3991151773
+   },
+   "all": {
+    "calls": 50302,
+    "turn_input": 9816244658
+   },
+   "telegram_routines": {
+    "calls": 470,
+    "turn_input": 56911166
+   },
+   "browser": {
+    "calls": 26617,
+    "turn_input": 5522494400
+   },
+   "telegram_live_sessions": {
+    "calls": 2131,
+    "turn_input": 245687319,
+    "chained_calls": 1064
+   }
+  }
+ },
+ "notes": [
+  "Input tokens = fresh input + cache read + cache write.",
+  "turn_input in mcp_by_server_class = input tokens of the model turn that reads the tool result, split equally when one turn has several tools; an allocation, not a tool price.",
+  "Sessions present in the logs of several machines are counted once.",
+  "Raw session logs contain private conversations and are not published."
+ ],
+ "luma_same_schedule": {
+  "source": "luma_daily.py over the same logs; working runs only (at least one model response)",
+  "daily_before_rework_2026-11-10..2026-11-17": {
+   "working_runs": 8,
+   "median_input": 2024179,
+   "q1": 1324059,
+   "q3": 2501463,
+   "mean_input": 1928892,
+   "median_mcp_calls": 11,
+   "median_cache_write": 140173
+  },
+  "daily_after_rework_2026-11-18..2026-12-22": {
+   "working_runs": 24,
+   "empty_runs": 4,
+   "median_input": 692638,
+   "q1": 425860,
+   "q3": 849629,
+   "mean_input": 677291,
+   "median_mcp_calls": 2,
+   "median_cache_write": 75164
+  },
+  "every_2h_2026-10-13..2026-11-08": {
+   "working_runs": 244,
+   "empty_runs": 29,
+   "median_input": 1117683
+  }
+ },
+ "devday_run_types": {
+  "source": "independent audit agent, same logs",
+  "browser_runs_2026-10-13..2026-11-02": {
+   "runs": 16,
+   "mean_input": 1229000,
+   "usd_per_run": 0.391
+  },
+  "idle_one_turn_runs_2026-11-04..2026-11-17": {
+   "runs": 14,
+   "mean_input": 136000,
+   "usd_per_run": 0.227
+  },
+  "idle_script_runs_after_rework": {
+   "runs": 28,
+   "mean_input": 277000,
+   "usd_per_run": 0.253,
+   "failed_before_first_turn": 15
+  }
+ },
+ "telegram_script_adoption_after": {
+  "script_runs_live_sessions": 109,
+  "mcp_telegram_calls_live_sessions": 2131
+ }
+}
