@@ -5,8 +5,15 @@
     <link>https://github.com/tonydzi/clawrush</link>
     <description>English essays from running a fleet of Claude machines as one organism: what was built, what broke, what was learned.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 01:33:06 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:53:46 +0000</lastBuildDate>
     <atom:link href="https://github.com/tonydzi/clawrush/raw/main/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>I moved four agent routines from MCP to scripts and promised 90M tokens saved per month. Five weeks later I measured again</title>
+      <link>https://github.com/tonydzi/clawrush/blob/main/longreads/mcp-to-scripts-five-weeks-later-2026-12-22.md</link>
+      <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/mcp-to-scripts-five-weeks-later-2026-12-22.md</guid>
+      <pubDate>Tue, 22 Dec 2026 22:53:10 +0000</pubDate>
+      <description>Anton Dziatkovskii, Palo Alto AI Research Lab · measured and published 2026-12-22</description>
+    </item>
     <item>
       <title>Need AI events in the Bay Area? Use this skill</title>
       <link>https://github.com/tonydzi/clawrush/blob/main/longreads/bay-area-ai-events-skill-2026-12-21.md</link>
@@ -278,13 +285,6 @@
       <link>https://github.com/tonydzi/clawrush/blob/main/longreads/20261119.md</link>
       <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/20261119.md</guid>
       <pubDate>Thu, 19 Nov 2026 15:55:09 +0000</pubDate>
-      <description>Written for people. The engineering half of the same day lives in the dev log; if you want your own coding agent to read today instead of you, give it that link.</description>
-    </item>
-    <item>
-      <title>Daily longread, 18 November 2026</title>
-      <link>https://github.com/tonydzi/clawrush/blob/main/longreads/20261118.md</link>
-      <guid isPermaLink="true">https://github.com/tonydzi/clawrush/blob/main/longreads/20261118.md</guid>
-      <pubDate>Thu, 19 Nov 2026 14:18:07 +0000</pubDate>
       <description>Written for people. The engineering half of the same day lives in the dev log; if you want your own coding agent to read today instead of you, give it that link.</description>
     </item>
   </channel>
